@@ -345,6 +345,10 @@
     }
 
     /* Bottom Row */
+    .mobile-bottom-row {
+      display: contents;
+    }
+
     .duo-card {
       position: absolute;
       z-index: 4;
@@ -363,7 +367,9 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: top center;
+      object-position: 50% 68%;
+      transform: scale(1.22);
+      transform-origin: 50% 72%;
       display: block;
     }
 
@@ -714,19 +720,34 @@
         --u: min(calc(100vw / 430), 1.25px);
       }
 
+      html, body {
+        overflow-y: auto;
+        height: auto;
+      }
+
+      .hero {
+        height: auto;
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        padding: 76px 18px 26px;
+        overflow: visible;
+      }
+
       .bg, .bg video {
         background-position: 88% center;
         object-position: 88% center;
       }
 
       .shade {
-        background: linear-gradient(180deg, rgba(21, 10, 5, 0.25) 0%, rgba(21, 10, 5, 0.55) 22%, rgba(21, 10, 5, 0.55) 48%, rgba(21, 10, 5, 0.2) 62%, rgba(21, 10, 5, 0.6) 100%);
+        background: linear-gradient(180deg, rgba(21, 10, 5, 0.42) 0%, rgba(21, 10, 5, 0.72) 55%, rgba(21, 10, 5, 0.88) 100%);
       }
 
       .logo {
-        left: 20px;
-        top: 18px;
-        font-size: 22px;
+        left: 18px;
+        top: 16px;
+        font-size: 20px;
         gap: 10px;
       }
 
@@ -736,8 +757,8 @@
       }
 
       .nav {
-        right: 16px;
-        top: 14px;
+        right: 14px;
+        top: 12px;
         height: 40px;
         padding: 0 10px;
         border-radius: 12px;
@@ -759,12 +780,15 @@
       }
 
       .head {
-        left: 20px;
-        right: 20px;
-        top: 24svh;
+        position: relative;
+        left: auto;
+        right: auto;
+        top: auto;
         bottom: auto;
-        font-size: clamp(40px, 12.4vw, 64px);
-        line-height: 1.02;
+        font-size: clamp(34px, 9.8vw, 48px);
+        line-height: 1.04;
+        mix-blend-mode: normal;
+        margin-top: 6px;
       }
 
       .ln {
@@ -777,15 +801,16 @@
       }
 
       .card {
-        left: 20px;
+        position: relative;
+        left: auto;
         top: auto;
-        bottom: calc(330px + 3svh);
-        width: min(316px, 100vw - 40px);
-        height: 66px;
+        bottom: auto;
+        width: 100%;
+        height: 70px;
       }
 
       .ph.lab {
-        width: 92px;
+        width: 96px;
       }
 
       .card p {
@@ -799,64 +824,78 @@
       }
 
       .rule {
-        left: 20px;
-        right: 20px;
-        bottom: 300px;
+        position: relative;
+        left: auto;
+        right: auto;
+        bottom: auto;
+        margin: 4px 0;
       }
 
       .copy {
-        left: 20px;
-        right: 20px;
-        width: auto;
-        bottom: 212px;
+        position: relative;
+        left: auto;
+        right: auto;
+        bottom: auto;
+        width: 100%;
         font-size: 15px;
+        line-height: 1.55;
       }
 
       .cta {
-        left: 20px;
+        position: relative;
+        left: auto;
         right: auto;
-        bottom: 148px;
-        height: 48px;
+        bottom: auto;
+        width: 100%;
+        justify-content: space-between;
+        height: 50px;
         font-size: 15px;
-        gap: 20px;
-        padding-left: 22px;
+        padding-left: 20px;
+        padding-right: 5px;
         border-radius: 12px;
       }
 
       .cta .sq {
         width: 44px;
-        height: 38px;
+        height: 40px;
+      }
+
+      .mobile-bottom-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr 104px;
+        gap: 10px;
+        align-items: end;
+        margin-top: 6px;
       }
 
       .duo-card {
+        position: relative;
         left: auto;
-        right: 20px;
-        bottom: 24px;
-        width: 100px;
-        height: 100px;
+        right: auto;
+        bottom: auto;
+        width: 104px;
+        height: 104px;
         border-radius: 10px;
+        order: 3;
       }
 
       .stat {
-        bottom: 24px;
+        position: relative;
+        left: auto !important;
+        bottom: auto;
         width: auto;
       }
 
-      .stat.s1 {
-        left: 20px;
-      }
-
-      .stat.s2 {
-        left: calc(20px + 42vw);
-      }
+      .stat.s1 { order: 1; }
+      .stat.s2 { order: 2; }
 
       .stat b {
-        font-size: 32px;
+        font-size: 30px;
       }
 
       .stat small {
-        font-size: 11px;
-        margin-top: 6px;
+        font-size: 10.5px;
+        margin-top: 4px;
       }
 
       .stat p {
@@ -866,7 +905,7 @@
       .stat .sq {
         width: 30px;
         height: 30px;
-        margin-top: 10px;
+        margin-top: 8px;
       }
 
       .vsep {
@@ -931,7 +970,7 @@
       <a data-modal="std">STD / Docs</a>
       <a data-modal="about">About</a>
       <a data-modal="interview">Interview</a>
-      <a class="cv-pill" data-cv-download href="Dmitry_Torosyantz_CV.pdf" download="Dmitry_Torosyantz_CV.pdf">CV ↓</a>
+      <a class="cv-pill" data-cv-download href="DmitryTorosyantzCV.pdf" download="DmitryTorosyantzCV.pdf">CV ↓</a>
       <button class="burger" data-modal="interview" aria-label="Menu">
         <span></span>
         <span></span>
@@ -965,37 +1004,6 @@
     <!-- Divider -->
     <div class="rule"></div>
 
-    <!-- User Photo -->
-    <a data-modal="interview" class="duo-card fade" title="Book an interview with Dmitry.T. Qa">
-      <img src="me-editorial.jpeg" alt="Dmitry.T. Qa — QA Engineer">
-    </a>
-
-    <!-- Stat 1 -->
-    <div class="stat s1 fade">
-      <b>3</b>
-      <small>STD TEST CASES</small>
-      <p>Functional XML export<br>flows on diagrams.net.</p>
-      <a data-modal="std" class="sq" aria-label="View STD Test Cases">
-        <svg viewBox="0 0 20 20" fill="none">
-          <path d="M6 14 14 6M7 6h7v7" stroke="#fbeee3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </a>
-    </div>
-
-    <div class="vsep fade"></div>
-
-    <!-- Stat 2 -->
-    <div class="stat s2 fade">
-      <b>100%</b>
-      <small>QUALITY FOCUS</small>
-      <p>Rafael, Dan Hotels, and industrial precision.</p>
-      <a data-modal="about" class="sq" aria-label="About background">
-        <svg viewBox="0 0 20 20" fill="none">
-          <path d="M6 14 14 6M7 6h7v7" stroke="#fbeee3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </a>
-    </div>
-
     <!-- Body Copy -->
     <p class="copy fade">
       <u>Dmitry.T. Qa — QA Engineer</u>, bringing aviation mechanics, Rafael, and leadership precision into automation, AI-assisted QA, SQL, and API validation.
@@ -1010,6 +1018,37 @@
         </svg>
       </span>
     </a>
+
+    <!-- Bottom Row -->
+    <div class="mobile-bottom-row">
+      <a data-modal="interview" class="duo-card fade" title="Book an interview with Dmitry.T. Qa">
+        <img src="me-editorial.jpeg" alt="Dmitry.T. Qa — QA Engineer">
+      </a>
+
+      <div class="stat s1 fade">
+        <b>3</b>
+        <small>STD TEST CASES</small>
+        <p>Functional XML export<br>flows on diagrams.net.</p>
+        <a data-modal="std" class="sq" aria-label="View STD Test Cases">
+          <svg viewBox="0 0 20 20" fill="none">
+            <path d="M6 14 14 6M7 6h7v7" stroke="#fbeee3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="vsep fade"></div>
+
+      <div class="stat s2 fade">
+        <b>100%</b>
+        <small>QUALITY FOCUS</small>
+        <p>Rafael, Dan Hotels, and industrial precision.</p>
+        <a data-modal="about" class="sq" aria-label="About background">
+          <svg viewBox="0 0 20 20" fill="none">
+            <path d="M6 14 14 6M7 6h7v7" stroke="#fbeee3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
   </main>
 
   <!-- MODAL: Projects -->
@@ -1044,7 +1083,7 @@
           </div>
         </div>
         <div class="modal-links">
-          <a class="modal-link-btn primary" data-cv-download href="Dmitry_Torosyantz_CV.pdf" download="Dmitry_Torosyantz_CV.pdf">
+          <a class="modal-link-btn primary" data-cv-download href="DmitryTorosyantzCV.pdf" download="DmitryTorosyantzCV.pdf">
             Download CV (PDF) ↓
           </a>
           <button class="modal-link-btn" type="button" data-modal="interview">
@@ -1136,7 +1175,7 @@
           </div>
         </div>
         <div class="modal-links">
-          <a class="modal-link-btn primary" data-cv-download href="Dmitry_Torosyantz_CV.pdf" download="Dmitry_Torosyantz_CV.pdf">
+          <a class="modal-link-btn primary" data-cv-download href="DmitryTorosyantzCV.pdf" download="DmitryTorosyantzCV.pdf">
             Download CV (PDF) ↓
           </a>
           <button class="modal-link-btn" type="button" data-modal="interview">
@@ -1194,7 +1233,7 @@
           <button class="modal-link-btn" type="button" id="btn-ics">
             Download Calendar Invite (.ics) 📅
           </button>
-          <a class="modal-link-btn" data-cv-download href="Dmitry_Torosyantz_CV.pdf" download="Dmitry_Torosyantz_CV.pdf">
+          <a class="modal-link-btn" data-cv-download href="DmitryTorosyantzCV.pdf" download="DmitryTorosyantzCV.pdf">
             Download CV (PDF) ↓
           </a>
           <button class="modal-link-btn" type="button" id="btn-copy-email">
@@ -1208,7 +1247,7 @@
 
   <script>
     (function () {
-      const CONTACT_EMAIL = "dmitry.torosyantz.qa@example.com"; // החלף למייל האישי שלך לפני העלאה
+      const CONTACT_EMAIL = "dmitry.torosyantz.qa@example.com";
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const loader = document.querySelector(".loader");
       const vid = document.getElementById("vid");
@@ -1255,7 +1294,8 @@
         if (e.key === "Escape") closeAllModals();
       });
 
-      // CV availability check (prevents silent 404 confusion if PDF isn't uploaded yet)
+      const statusEl = document.getElementById("iv-status");
+
       document.querySelectorAll("[data-cv-download]").forEach(link => {
         link.addEventListener("click", async (e) => {
           if (window.location.protocol === "file:") return;
@@ -1264,7 +1304,7 @@
             if (!res.ok) {
               e.preventDefault();
               openModal("interview");
-              if (statusEl) statusEl.textContent = "CV file (Dmitry_Torosyantz_CV.pdf) not uploaded to root yet.";
+              if (statusEl) statusEl.textContent = "CV file (DmitryTorosyantzCV.pdf) not uploaded to root yet.";
             }
           } catch {
             // Allow default download attempt
@@ -1272,14 +1312,12 @@
         });
       });
 
-      // Interview mailto & ICS generator
       const ivDate = document.getElementById("iv-date");
       if (ivDate) {
         const tomorrow = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
         ivDate.value = tomorrow;
       }
 
-      const statusEl = document.getElementById("iv-status");
       const buildInterviewPayload = () => {
         const name = (document.getElementById("iv-name")?.value || "Hiring Manager").trim();
         const company = (document.getElementById("iv-company")?.value || "QA Interview").trim();
