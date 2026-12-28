@@ -1,91 +1,73 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dmitry.T. Qa — Precision Quality Assurance, Automation & AI Testing</title>
+  <title>Dmitry.T. QA — Precision Quality Assurance, Automation & AI Testing</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --stage: #150a05;
-      --glow: #3a1a0c;
+      --panel: #1b0e08;
       --ink: #fbeee3;
       --apricot: #f1b98a;
-      --muted: rgba(251, 238, 227, 0.55);
-      --line: rgba(251, 238, 227, 0.22);
+      --muted: rgba(251, 238, 227, 0.64);
+      --line: rgba(251, 238, 227, 0.2);
       --cream: #f6ece2;
       --cream-ink: #1d110a;
       --ease: cubic-bezier(0.16, 1, 0.3, 1);
-      --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
-      --u: min(calc(100vw / 1440), calc(100vh / 900));
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
+      min-height: 100%;
       background: var(--stage);
       color: var(--ink);
-      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      font-family: "Inter", "Heebo", system-ui, -apple-system, sans-serif;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
+    html[dir="rtl"] body {
+      font-family: "Heebo", "Inter", system-ui, -apple-system, sans-serif;
     }
+
+    body.modal-open { overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
 
     /* Loader */
     .loader {
       position: fixed;
       inset: 0;
-      z-index: 20;
+      z-index: 110;
       background: #0d0704;
-      clip-path: inset(0 0 0 0);
       display: grid;
       place-items: center;
+      transition: opacity 0.45s var(--ease), visibility 0.45s var(--ease);
     }
-
-    .loader-spinner {
-      width: 30px;
-      height: 30px;
-      animation: spin 1.2s linear infinite;
-    }
-
+    .loader.done { opacity: 0; visibility: hidden; pointer-events: none; }
+    .loader-spinner { width: 32px; height: 32px; animation: spin 1.1s linear infinite; }
     .loader-word {
       position: absolute;
       bottom: 26px;
-      left: 50%;
-      transform: translateX(-50%);
       font: 500 13px/1 "Inter Tight", sans-serif;
-      letter-spacing: 0.01em;
-      color: var(--ink);
+      color: var(--apricot);
+      letter-spacing: 0.04em;
     }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
     /* Hero Stage */
     .hero {
       position: relative;
       width: 100%;
-      height: 100vh;
-      height: 100svh;
-      min-height: 560px;
+      min-height: 100svh;
       overflow: hidden;
       background: var(--stage);
     }
 
-    /* Background Layer */
     .bg {
       position: absolute;
       inset: 0;
@@ -94,9 +76,7 @@
       background-image: url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd2ol7oe51mr4n9.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fadf7bc8c-e291-4faa-93f6-582944da24ee.png&w=1920&q=85");
       background-position: center;
       background-size: cover;
-      background-repeat: no-repeat;
     }
-
     .bg video {
       position: absolute;
       inset: 0;
@@ -105,1408 +85,902 @@
       object-fit: cover;
       opacity: 0;
       pointer-events: none;
+      transition: opacity 0.75s ease;
     }
+    .bg video.on { opacity: 1; }
 
-    #vid {
-      transition: opacity 0.25s linear;
-      z-index: 1;
-    }
-
-    #vid.on {
-      opacity: 1;
-    }
-
-    #vid2 {
-      transition: none;
-      z-index: 2;
-    }
-
-    /* Shade overlay */
     .shade {
       position: absolute;
       inset: 0;
       z-index: 1;
       pointer-events: none;
-      background: linear-gradient(180deg, rgba(21, 10, 5, 0) 55%, rgba(21, 10, 5, 0.42) 100%);
+      background: linear-gradient(180deg, rgba(21, 10, 5, 0.15) 0%, rgba(21, 10, 5, 0.35) 55%, rgba(21, 10, 5, 0.72) 100%);
     }
 
-    /* Intro guards */
-    .js-intro .w > span {
-      transform: translateY(112%);
+    /* Top Bar */
+    .topbar {
+      position: relative;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 44px;
     }
-    .js-intro .fade {
-      opacity: 0;
-      transform: translateY(14px);
-    }
-    .js-intro .rule {
-      transform: scaleX(0);
-    }
-
-    /* Logo */
     .logo {
-      position: absolute;
-      z-index: 5;
-      left: calc(55 * var(--u));
-      top: calc(14 * var(--u));
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: calc(13 * var(--u));
-      font: 500 calc(25 * var(--u))/1 "Inter Tight", sans-serif;
-      letter-spacing: -0.01em;
+      gap: 12px;
+      font: 600 22px/1 "Inter Tight", sans-serif;
       color: var(--ink);
-      mix-blend-mode: difference;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
     }
+    .logo svg { width: 32px; height: 32px; flex-shrink: 0; }
 
-    .logo svg {
-      width: calc(34 * var(--u));
-      height: calc(34 * var(--u));
-      display: block;
-    }
-
-    /* Nav pill */
+    .nav-wrap { position: relative; }
     .nav {
-      position: absolute;
-      z-index: 5;
-      right: calc(44 * var(--u));
-      top: calc(10 * var(--u));
-      height: calc(46 * var(--u));
       display: flex;
       align-items: center;
-      gap: calc(22 * var(--u));
-      padding: 0 calc(14 * var(--u)) 0 calc(18 * var(--u));
+      gap: 14px;
+      padding: 6px 10px 6px 16px;
+      border-radius: 16px;
       border: 1px solid var(--line);
-      border-radius: calc(16 * var(--u));
-      background: rgba(21, 10, 5, 0.45);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      font-size: calc(14 * var(--u));
+      background: rgba(21, 10, 5, 0.78);
+      backdrop-filter: blur(12px);
+      font-size: 13.5px;
     }
-
-    .nav a {
-      opacity: 0.92;
-      transition: opacity 0.25s ease, background 0.25s ease;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .nav a:hover {
-      opacity: 1;
-    }
-
-    .nav .cv-pill {
-      padding: calc(6 * var(--u)) calc(12 * var(--u));
-      border-radius: calc(10 * var(--u));
-      background: var(--cream);
-      color: var(--cream-ink);
-      font-weight: 600;
-      opacity: 1;
-    }
-
-    .nav .cv-pill:hover {
-      background: #fff;
-    }
-
-    .burger {
-      width: calc(28 * var(--u));
-      margin-left: calc(-2 * var(--u));
-      display: flex;
-      flex-direction: column;
-      gap: calc(5 * var(--u));
+    .nav a, .nav button.nav-link {
       background: none;
       border: none;
-      cursor: pointer;
-      padding: 0;
-    }
-
-    .burger span {
-      display: block;
-      width: 100%;
-      height: 1.5px;
-      background: var(--ink);
-    }
-
-    /* Headline */
-    .head {
-      position: absolute;
-      z-index: 3;
-      left: calc(44 * var(--u));
-      right: calc(44 * var(--u));
-      bottom: calc(335 * var(--u));
-      font: 500 calc(84 * var(--u))/1.02 "Inter", sans-serif;
-      letter-spacing: -0.035em;
       color: var(--ink);
-      mix-blend-mode: difference;
-      pointer-events: none;
-    }
-
-    .ln {
-      display: block;
-      height: calc(88 * var(--u));
+      font: 500 13.5px/1 inherit;
+      cursor: pointer;
       white-space: nowrap;
+      opacity: 0.92;
     }
-
-    .ln1 {
+    .nav a:hover, .nav button.nav-link:hover { opacity: 1; color: var(--apricot); }
+    .lang-btn {
+      padding: 6px 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(241, 185, 138, 0.45);
+      background: rgba(241, 185, 138, 0.14);
       color: var(--apricot);
-    }
-
-    .ln2 {
-      padding-left: calc(72 * var(--u));
-    }
-
-    .w {
-      display: inline-block;
-      overflow: hidden;
-      vertical-align: top;
-      padding-bottom: 0.14em;
-      margin-bottom: -0.14em;
-    }
-
-    .w > span {
-      display: inline-block;
-      will-change: transform;
-    }
-
-    .sp {
-      display: inline-block;
-      width: 0.24em;
-    }
-
-    /* Inline Photo Card */
-    .card {
-      position: absolute;
-      z-index: 4;
-      left: calc(645 * var(--u));
-      top: calc(473 * var(--u));
-      width: calc(316 * var(--u));
-      height: calc(76 * var(--u));
-      display: flex;
-      align-items: center;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: calc(10 * var(--u));
-      background: rgba(21, 10, 5, 0.28);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      font: 600 12px/1 inherit;
       cursor: pointer;
     }
-
-    .ph {
-      background-repeat: no-repeat;
-      flex-shrink: 0;
+    .cv-pill {
+      padding: 8px 13px !important;
+      border-radius: 10px;
+      background: var(--cream) !important;
+      color: var(--cream-ink) !important;
+      font-weight: 600 !important;
+      opacity: 1 !important;
     }
-
-    .ph.lab {
-      width: calc(108 * var(--u));
-      height: 100%;
-      background-image: url("kc0HbwYNMH.jpeg");
-      background-size: cover;
-      background-position: center;
-    }
-
-    .card p {
-      flex: 1;
-      padding-left: calc(14 * var(--u));
-      font-size: calc(15 * var(--u));
-      line-height: 1.47;
-      color: var(--ink);
-    }
-
-    .sq {
+    .burger {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: rgba(251, 238, 227, 0.08);
       display: grid;
       place-items: center;
-      border: 1px solid var(--line);
-      border-radius: calc(7 * var(--u));
-      background: rgba(21, 10, 5, 0.55);
-      flex-shrink: 0;
       cursor: pointer;
     }
+    .burger-lines { display: grid; gap: 4px; width: 15px; }
+    .burger-lines span { display: block; height: 1.6px; background: var(--ink); }
 
-    .sq svg {
-      width: 42%;
-      height: 42%;
-    }
-
-    .card .sq {
-      width: calc(50 * var(--u));
-      height: calc(50 * var(--u));
-      margin-right: calc(13 * var(--u));
-    }
-
-    /* Hairline Divider */
-    .rule {
+    .dropdown {
       position: absolute;
-      z-index: 3;
-      left: calc(44 * var(--u));
-      right: calc(44 * var(--u));
-      bottom: calc(290 * var(--u));
-      height: 1px;
-      background: var(--line);
-      transform-origin: left center;
-    }
-
-    /* Bottom Row */
-    .mobile-bottom-row {
-      display: contents;
-    }
-
-    .duo-card {
-      position: absolute;
-      z-index: 4;
-      left: calc(44 * var(--u));
-      bottom: calc(68 * var(--u));
-      width: calc(160 * var(--u));
-      height: calc(160 * var(--u));
-      border-radius: calc(12 * var(--u));
-      overflow: hidden;
+      top: calc(100% + 10px);
+      inset-inline-end: 0;
+      width: 300px;
+      padding: 8px;
+      border-radius: 14px;
       border: 1px solid var(--line);
-      background: rgba(21, 10, 5, 0.4);
-      box-shadow: 0 0 0 1px rgba(241, 185, 138, 0.14), 0 14px 32px rgba(0, 0, 0, 0.45);
+      background: var(--panel);
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.72);
+      display: none;
+      flex-direction: column;
+      gap: 4px;
     }
-
-    .duo-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 50% 68%;
-      transform: scale(1.22);
-      transform-origin: 50% 72%;
-      display: block;
-    }
-
-    /* Stats */
-    .stat {
-      position: absolute;
-      z-index: 4;
-      bottom: calc(49 * var(--u));
-      width: calc(170 * var(--u));
-    }
-
-    .stat.s1 {
-      left: calc(247 * var(--u));
-    }
-
-    .stat.s2 {
-      left: calc(459 * var(--u));
-    }
-
-    .stat b {
-      display: block;
-      font: 300 calc(42 * var(--u))/1 "Inter Tight", sans-serif;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-    }
-
-    .stat small {
-      display: block;
-      font-size: calc(13 * var(--u));
-      letter-spacing: 0.02em;
-      color: var(--muted);
-      margin-top: calc(10 * var(--u));
-      text-transform: uppercase;
-    }
-
-    .stat p {
-      font-size: calc(15 * var(--u));
-      line-height: 1.5;
-      margin-top: calc(14 * var(--u));
-      color: var(--ink);
-    }
-
-    .stat .sq {
-      width: calc(34 * var(--u));
-      height: calc(34 * var(--u));
-      margin-top: calc(14 * var(--u));
-    }
-
-    .vsep {
-      position: absolute;
-      z-index: 4;
-      left: calc(427 * var(--u));
-      bottom: calc(100 * var(--u));
-      width: 1px;
-      height: calc(90 * var(--u));
-      background: var(--line);
-    }
-
-    /* Body Copy */
-    .copy {
-      position: absolute;
-      z-index: 4;
-      left: calc(690 * var(--u));
-      bottom: calc(128 * var(--u));
-      width: calc(340 * var(--u));
-      font-size: calc(17 * var(--u));
-      line-height: 1.65;
-      color: var(--ink);
-    }
-
-    .copy u {
-      text-underline-offset: 0.2em;
-      text-decoration-thickness: 1px;
-    }
-
-    /* CTA Button */
-    .cta {
-      position: absolute;
-      z-index: 4;
-      right: calc(44 * var(--u));
-      bottom: calc(116 * var(--u));
-      height: calc(52 * var(--u));
+    .dropdown.open { display: flex; }
+    .drop-item {
       display: flex;
       align-items: center;
-      gap: calc(26 * var(--u));
-      padding-left: calc(26 * var(--u));
-      padding-right: calc(5 * var(--u));
-      border-radius: calc(14 * var(--u));
-      background: var(--cream);
-      color: var(--cream-ink);
-      font: 500 calc(16 * var(--u))/1 "Inter", sans-serif;
-      transition: transform 0.5s var(--ease);
+      justify-content: space-between;
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink);
+      font: 500 13px/1.2 inherit;
+      text-align: start;
       cursor: pointer;
     }
-
-    .cta:hover {
-      transform: translateY(-2px);
+    .drop-item:hover { background: rgba(251, 238, 227, 0.08); border-color: var(--line); }
+    .drop-item.primary {
+      background: rgba(241, 185, 138, 0.16);
+      border-color: rgba(241, 185, 138, 0.45);
+      color: var(--apricot);
+      font-weight: 600;
+    }
+    .drop-tag {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      color: var(--muted);
     }
 
-    .cta .sq {
-      width: calc(48 * var(--u));
-      height: calc(42 * var(--u));
+    /* Main Content Grid */
+    .hero-inner {
+      position: relative;
+      z-index: 5;
+      max-width: 1352px;
+      margin: 0 auto;
+      padding: 36px 44px 48px;
+      display: grid;
+      gap: 28px;
+    }
+
+    .head {
+      font: 500 clamp(40px, 5.8vw, 84px)/1.05 "Inter Tight", "Heebo", sans-serif;
+      letter-spacing: -0.025em;
+      text-shadow: 0 6px 28px rgba(0, 0, 0, 0.55);
+    }
+    .head .accent { color: var(--apricot); display: block; }
+    .head .indent { padding-inline-start: clamp(0px, 4vw, 64px); display: block; }
+
+    .hero-mid {
+      display: grid;
+      grid-template-columns: 1.35fr 340px;
+      gap: 24px;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 28px;
+    }
+
+    .skills-box { display: grid; gap: 10px; max-width: 720px; }
+    .skills-title { font-size: 16px; line-height: 1.5; }
+    .skills-title u { text-underline-offset: 0.22em; }
+    .skills-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill-chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(241, 185, 138, 0.35);
+      background: rgba(21, 10, 5, 0.72);
+      backdrop-filter: blur(8px);
+      color: var(--apricot);
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    .card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(21, 10, 5, 0.65);
+      backdrop-filter: blur(8px);
+      cursor: pointer;
+      color: var(--ink);
+      text-align: start;
+    }
+    .card .thumb {
+      width: 96px;
+      height: 60px;
+      border-radius: 8px;
+      background: url("kc0HbwYNMH.jpeg") center/cover no-repeat;
+      flex-shrink: 0;
+    }
+    .card p { font-size: 14px; line-height: 1.35; flex: 1; }
+    .sq {
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: rgba(251, 238, 227, 0.08);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .hero-bottom {
+      display: grid;
+      grid-template-columns: 148px 1fr 1fr auto;
+      gap: 22px;
+      align-items: end;
+    }
+    .duo-card {
+      width: 148px;
+      height: 148px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      cursor: pointer;
+      background: none;
+    }
+    .duo-card img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 65%; }
+
+    .stat {
+      border-inline-start: 1px solid var(--line);
+      padding-inline-start: 18px;
+      display: grid;
+      gap: 6px;
+    }
+    .stat b { font: 400 38px/1 "Inter Tight", sans-serif; color: var(--apricot); }
+    .stat small { font-size: 12px; letter-spacing: 0.05em; color: var(--muted); text-transform: uppercase; }
+    .stat p { font-size: 14px; line-height: 1.45; }
+    .stat-actions { display: flex; gap: 8px; margin-top: 4px; flex-wrap: wrap; }
+    .mini-btn {
+      padding: 7px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: rgba(21, 10, 5, 0.72);
+      color: var(--ink);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .mini-btn:hover { border-color: var(--apricot); color: var(--apricot); }
+
+    .cta {
+      height: 54px;
+      padding: 0 8px 0 24px;
+      border-radius: 14px;
+      background: var(--cream);
+      color: var(--cream-ink);
       border: none;
-      border-radius: calc(10 * var(--u));
-      background: #fff;
+      font: 600 15px/1 inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+      cursor: pointer;
     }
+    html[dir="rtl"] .cta { padding: 0 24px 0 8px; }
+    .cta .sq { background: #fff; border: none; color: var(--cream-ink); }
 
-    /* --- Modal System --- */
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 50;
-      background: rgba(13, 7, 4, 0.72);
+      z-index: 90;
+      background: rgba(10, 5, 3, 0.84);
       backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
       opacity: 0;
+      visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.35s var(--ease);
+      transition: opacity 0.25s ease, visibility 0.25s ease;
     }
-
-    .modal-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
+    .modal-backdrop.open { opacity: 1; visibility: visible; pointer-events: auto; }
     .modal-panel {
       width: 100%;
-      max-width: 780px;
-      max-height: 85vh;
+      max-width: 920px;
+      max-height: 86vh;
       overflow-y: auto;
-      background: #1b0e08;
+      background: var(--panel);
       border: 1px solid var(--line);
       border-radius: 18px;
-      padding: 28px 32px;
-      color: var(--ink);
-      transform: translateY(18px) scale(0.98);
-      transition: transform 0.4s var(--ease);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+      padding: 26px 30px;
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.75);
     }
-
-    .modal-backdrop.open .modal-panel {
-      transform: translateY(0) scale(1);
-    }
-
     .modal-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 16px;
-      margin-bottom: 20px;
-    }
-
-    .modal-header h2 {
-      font: 500 22px/1.2 "Inter Tight", sans-serif;
-      color: var(--apricot);
-      letter-spacing: -0.01em;
-    }
-
-    .modal-close {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      border: 1px solid var(--line);
-      background: rgba(251, 238, 227, 0.06);
-      color: var(--ink);
-      font-size: 20px;
-      line-height: 1;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      transition: background 0.2s ease;
-    }
-
-    .modal-close:hover {
-      background: rgba(251, 238, 227, 0.16);
-    }
-
-    .modal-body p {
-      font-size: 14.5px;
-      line-height: 1.6;
-      color: rgba(251, 238, 227, 0.88);
-      margin-bottom: 14px;
-    }
-
-    .modal-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin-top: 12px;
-    }
-
-    .modal-card {
-      background: rgba(251, 238, 227, 0.04);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 16px;
-    }
-
-    .modal-card h3 {
-      font: 500 15px/1.3 "Inter Tight", sans-serif;
-      color: var(--cream);
-      margin-bottom: 6px;
-    }
-
-    .modal-card span.tag {
-      display: inline-block;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--apricot);
-      margin-bottom: 8px;
-    }
-
-    .modal-card p {
-      font-size: 13px;
-      line-height: 1.5;
-      color: var(--muted);
-      margin-bottom: 0;
-    }
-
-    .modal-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 18px;
-      padding-top: 16px;
-      border-top: 1px solid var(--line);
-    }
-
-    .modal-link-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 15px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: rgba(251, 238, 227, 0.06);
-      color: var(--cream);
-      font: 500 13px/1 "Inter", sans-serif;
-      transition: transform 0.25s var(--ease), background 0.25s ease;
-      cursor: pointer;
-    }
-
-    .modal-link-btn:hover {
-      background: rgba(251, 238, 227, 0.14);
-      transform: translateY(-1px);
-    }
-
-    .modal-link-btn.primary {
-      background: var(--cream);
-      color: var(--cream-ink);
-      border-color: transparent;
-      font-weight: 600;
-    }
-
-    /* Interview Form */
-    .interview-form {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
-      margin-top: 8px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+    .modal-header h2 { font: 600 22px/1.2 "Inter Tight", "Heebo", sans-serif; color: var(--apricot); }
+    .modal-close {
+      width: 36px; height: 36px; border-radius: 9px; border: 1px solid var(--line);
+      background: rgba(251, 238, 227, 0.08); color: var(--ink); font-size: 20px; cursor: pointer;
     }
 
-    .interview-form label {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 12px;
-      color: var(--apricot);
-      letter-spacing: 0.02em;
+    .job-timeline { display: grid; gap: 12px; }
+    .job-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 15px 18px;
+      background: rgba(251, 238, 227, 0.035);
     }
-
-    .interview-form input,
-    .interview-form select,
-    .interview-form textarea {
-      width: 100%;
+    .job-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .job-id {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.05em;
+      padding: 3px 8px; border-radius: 999px;
+      background: rgba(241, 185, 138, 0.16); color: var(--apricot); border: 1px solid rgba(241, 185, 138, 0.35);
+    }
+    .job-title { font: 600 16px/1.25 "Inter Tight", "Heebo", sans-serif; color: var(--cream); }
+    .job-role { font-size: 12.5px; color: var(--muted); margin-inline-start: auto; }
+    .job-card p { font-size: 13.5px; line-height: 1.55; margin-bottom: 10px; }
+    .qa-bridge {
       padding: 10px 12px;
       border-radius: 10px;
-      border: 1px solid var(--line);
-      background: rgba(13, 7, 4, 0.65);
-      color: var(--ink);
-      font: 400 13.5px/1.4 "Inter", sans-serif;
-    }
-
-    .interview-form .full {
-      grid-column: 1 / -1;
-    }
-
-    .form-status {
-      margin-top: 10px;
+      background: rgba(16, 185, 129, 0.09);
+      border-inline-start: 3px solid #34d399;
       font-size: 12.5px;
-      color: #6ee7b7;
-      min-height: 18px;
+      line-height: 1.5;
+      color: #d1fae5;
     }
+    .qa-bridge strong { color: #6ee7b7; }
 
-    .std-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 10px;
-      font-size: 13px;
+    .strengths-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+      margin: 10px 0 16px;
     }
-
-    .std-table th, .std-table td {
-      text-align: left;
-      padding: 10px 12px;
-      border-bottom: 1px solid rgba(251, 238, 227, 0.12);
-      vertical-align: top;
+    .strengths-list li {
+      padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line);
+      background: rgba(251, 238, 227, 0.04); font-size: 13px;
     }
+    .modal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .modal-card { border: 1px solid var(--line); border-radius: 12px; padding: 15px; background: rgba(251, 238, 227, 0.04); }
+    .modal-card.slot-empty { border-style: dashed; opacity: 0.85; }
+    .modal-card span.tag { display: block; font-size: 11px; color: var(--apricot); text-transform: uppercase; margin-bottom: 6px; }
+    .modal-card h3 { font: 600 15px/1.3 "Inter Tight", "Heebo", sans-serif; color: var(--cream); margin-bottom: 6px; }
+    .modal-card p { font-size: 13px; color: var(--muted); }
 
-    .std-table th {
-      color: var(--apricot);
-      font-weight: 500;
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
+    .modal-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .modal-link-btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 10px;
+      border: 1px solid var(--line); background: rgba(251, 238, 227, 0.06); color: var(--cream); font-size: 13px; cursor: pointer;
     }
+    .modal-link-btn.primary { background: var(--cream); color: var(--cream-ink); border-color: transparent; font-weight: 600; }
 
-    .std-table td {
-      color: rgba(251, 238, 227, 0.88);
+    .interview-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .interview-form label { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--apricot); }
+    .interview-form input, .interview-form select, .interview-form textarea {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line);
+      background: rgba(13, 7, 4, 0.65); color: var(--ink); font-size: 13.5px;
     }
+    .interview-form .full { grid-column: 1 / -1; }
+    .form-status { margin-top: 10px; font-size: 12.5px; color: #6ee7b7; min-height: 18px; }
 
-    .badge-pass {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 600;
-      background: rgba(16, 185, 129, 0.18);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.35);
-    }
-
-    /* Tablet Landscape Tweak */
-    @media (min-width: 821px) and (max-width: 1100px) and (min-aspect-ratio: 3/4) {
-      .copy {
-        width: calc(300 * var(--u));
-      }
-    }
-
-    /* Mobile / Tall Layout */
-    @media (max-width: 820px), (max-aspect-ratio: 3/4) {
-      :root {
-        --u: min(calc(100vw / 430), 1.25px);
-      }
-
-      html, body {
-        overflow-y: auto;
-        height: auto;
-      }
-
-      .hero {
-        height: auto;
-        min-height: 100svh;
-        display: flex;
-        flex-direction: column;
-        gap: 14px;
-        padding: 76px 18px 26px;
-        overflow: visible;
-      }
-
-      .bg, .bg video {
-        background-position: 88% center;
-        object-position: 88% center;
-      }
-
-      .shade {
-        background: linear-gradient(180deg, rgba(21, 10, 5, 0.42) 0%, rgba(21, 10, 5, 0.72) 55%, rgba(21, 10, 5, 0.88) 100%);
-      }
-
-      .logo {
-        left: 18px;
-        top: 16px;
-        font-size: 20px;
-        gap: 10px;
-      }
-
-      .logo svg {
-        width: 28px;
-        height: 28px;
-      }
-
-      .nav {
-        right: 14px;
-        top: 12px;
-        height: 40px;
-        padding: 0 10px;
-        border-radius: 12px;
-        gap: 8px;
-      }
-
-      .nav a:not(.cv-pill) {
-        display: none;
-      }
-
-      .nav .cv-pill {
-        font-size: 12px;
-        padding: 6px 10px;
-      }
-
-      .burger {
-        width: 24px;
-        margin-left: 0;
-      }
-
-      .head {
-        position: relative;
-        left: auto;
-        right: auto;
-        top: auto;
-        bottom: auto;
-        font-size: clamp(34px, 9.8vw, 48px);
-        line-height: 1.04;
-        mix-blend-mode: normal;
-        margin-top: 6px;
-      }
-
-      .ln {
-        height: auto;
-        white-space: normal;
-      }
-
-      .ln2 {
-        padding-left: 0;
-      }
-
-      .card {
-        position: relative;
-        left: auto;
-        top: auto;
-        bottom: auto;
-        width: 100%;
-        height: 70px;
-      }
-
-      .ph.lab {
-        width: 96px;
-      }
-
-      .card p {
-        font-size: 14px;
-      }
-
-      .card .sq {
-        width: 42px;
-        height: 42px;
-        margin-right: 12px;
-      }
-
-      .rule {
-        position: relative;
-        left: auto;
-        right: auto;
-        bottom: auto;
-        margin: 4px 0;
-      }
-
-      .copy {
-        position: relative;
-        left: auto;
-        right: auto;
-        bottom: auto;
-        width: 100%;
-        font-size: 15px;
-        line-height: 1.55;
-      }
-
-      .cta {
-        position: relative;
-        left: auto;
-        right: auto;
-        bottom: auto;
-        width: 100%;
-        justify-content: space-between;
-        height: 50px;
-        font-size: 15px;
-        padding-left: 20px;
-        padding-right: 5px;
-        border-radius: 12px;
-      }
-
-      .cta .sq {
-        width: 44px;
-        height: 40px;
-      }
-
-      .mobile-bottom-row {
-        display: grid;
-        grid-template-columns: 1fr 1fr 104px;
-        gap: 10px;
-        align-items: end;
-        margin-top: 6px;
-      }
-
-      .duo-card {
-        position: relative;
-        left: auto;
-        right: auto;
-        bottom: auto;
-        width: 104px;
-        height: 104px;
-        border-radius: 10px;
-        order: 3;
-      }
-
-      .stat {
-        position: relative;
-        left: auto !important;
-        bottom: auto;
-        width: auto;
-      }
-
-      .stat.s1 { order: 1; }
-      .stat.s2 { order: 2; }
-
-      .stat b {
-        font-size: 30px;
-      }
-
-      .stat small {
-        font-size: 10.5px;
-        margin-top: 4px;
-      }
-
-      .stat p {
-        display: none;
-      }
-
-      .stat .sq {
-        width: 30px;
-        height: 30px;
-        margin-top: 8px;
-      }
-
-      .vsep {
-        display: none;
-      }
-
-      .modal-panel {
-        padding: 20px;
-      }
-
-      .interview-form {
-        grid-template-columns: 1fr;
-      }
-
-      .std-table {
-        font-size: 12px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .loader { display: none !important; }
-      .loader-spinner { animation: none !important; }
+    @media (max-width: 980px) {
+      .topbar { padding: 14px 18px; }
+      .nav a:not(.cv-pill), .nav button.nav-link { display: none; }
+      .hero-inner { padding: 20px 18px 36px; }
+      .hero-mid { grid-template-columns: 1fr; }
+      .hero-bottom { grid-template-columns: 1fr; }
+      .stat { border-inline-start: none; border-top: 1px solid var(--line); padding-inline-start: 0; padding-top: 14px; }
+      .interview-form { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-
-  <!-- Loader -->
-  <div class="loader" aria-hidden="true">
+  <div class="loader" id="loader" aria-hidden="true">
     <svg class="loader-spinner" viewBox="0 0 34 34" fill="none">
       <circle cx="17" cy="17" r="15.5" stroke="#fbeee3" stroke-width="2.2"/>
-      <path d="M3 17c4.7-6 9.3-6 14 0s9.3 6 14 0" stroke="#fbeee3" stroke-width="2.2" stroke-linecap="round"/>
-      <circle cx="17" cy="9" r="2.6" fill="#f1b98a"/>
+      <path d="M3 17c4.7-6 9.3-6 14 0s9.3 6 14 0" stroke="#f1b98a" stroke-width="2.2" stroke-linecap="round"/>
     </svg>
-    <div class="loader-word">Dmitry.T. Qa</div>
+    <div class="loader-word">Dmitry.T. QA</div>
   </div>
 
-  <!-- Hero -->
   <main class="hero">
     <div class="bg">
       <video id="vid" muted playsinline preload="auto" crossorigin="anonymous"
         src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261201_153246_e82ad014-d624-4cfb-8c32-fa968f07f47f.mp4"></video>
-      <video id="vid2" muted playsinline preload="auto" crossorigin="anonymous" aria-hidden="true"
-        src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261201_153246_e82ad014-d624-4cfb-8c32-fa968f07f47f.mp4"></video>
     </div>
-
     <div class="shade"></div>
 
-    <!-- Logo -->
-    <a href="#" class="logo fade" aria-label="Dmitry.T. Qa home">
-      <svg viewBox="0 0 34 34" fill="none">
-        <circle cx="17" cy="17" r="15.5" stroke="#fbeee3" stroke-width="2.2"/>
-        <path d="M3 17c4.7-6 9.3-6 14 0s9.3 6 14 0" stroke="#fbeee3" stroke-width="2.2" stroke-linecap="round"/>
-        <circle cx="17" cy="9" r="2.6" fill="#f1b98a"/>
-      </svg>
-      <span>Dmitry.T. Qa</span>
-    </a>
-
-    <!-- Nav Pill -->
-    <nav class="nav fade" aria-label="Main navigation">
-      <a data-modal="projects">Projects</a>
-      <a data-modal="std">STD / Docs</a>
-      <a data-modal="about">About</a>
-      <a data-modal="interview">Interview</a>
-      <a class="cv-pill" data-cv-download href="DmitryTorosyantzCV.pdf" download="DmitryTorosyantzCV.pdf">CV ↓</a>
-      <button class="burger" data-modal="interview" aria-label="Menu">
-        <span></span>
-        <span></span>
-      </button>
-    </nav>
-
-    <!-- Headline -->
-    <h1 class="head" aria-label="Precision Software Testing That Breaks Every Bug.">
-      <span class="ln ln1">
-        <span class="w"><span>Precision</span></span>
-      </span>
-      <span class="ln ln2">
-        <span class="w"><span>Software</span></span><span class="sp"></span><span class="w"><span>Testing</span></span><span class="sp"></span><span class="w"><span>That</span></span><span class="sp"></span><span class="w"><span>Breaks</span></span>
-      </span>
-      <span class="ln ln3">
-        <span class="w"><span>Every</span></span><span class="sp"></span><span class="w"><span>Bug.</span></span>
-      </span>
-    </h1>
-
-    <!-- Inline Card -->
-    <a data-modal="std" class="card fade">
-      <div class="ph lab" role="img" aria-label="Quality assurance inspection"></div>
-      <p>From test plans<br>to zero defects.</p>
-      <div class="sq">
-        <svg viewBox="0 0 20 20" fill="none">
-          <path d="M6 14 14 6M7 6h7v7" stroke="#fbeee3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <header class="topbar">
+      <a href="#" class="logo" aria-label="Dmitry.T. QA home">
+        <svg viewBox="0 0 34 34" fill="none">
+          <circle cx="17" cy="17" r="15.5" stroke="#fbeee3" stroke-width="2.2"/>
+          <path d="M3 17c4.7-6 9.3-6 14 0s9.3 6 14 0" stroke="#fbeee3" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="17" cy="9" r="2.6" fill="#f1b98a"/>
         </svg>
-      </div>
-    </a>
-
-    <!-- Divider -->
-    <div class="rule"></div>
-
-    <!-- Body Copy -->
-    <p class="copy fade">
-      <u>Dmitry.T. Qa — QA Engineer</u>, bringing aviation mechanics, Rafael, and leadership precision into automation, AI-assisted QA, SQL, and API validation.
-    </p>
-
-    <!-- CTA -->
-    <a data-modal="interview" class="cta fade">
-      <span>Book Interview &amp; CV</span>
-      <span class="sq">
-        <svg viewBox="0 0 20 20" fill="none">
-          <path d="M6 14 14 6M7 6h7v7" stroke="#1d110a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </span>
-    </a>
-
-    <!-- Bottom Row -->
-    <div class="mobile-bottom-row">
-      <a data-modal="interview" class="duo-card fade" title="Book an interview with Dmitry.T. Qa">
-        <img src="me-editorial.jpeg" alt="Dmitry.T. Qa — QA Engineer">
+        <span>Dmitry.T. QA</span>
       </a>
 
-      <div class="stat s1 fade">
-        <b>3</b>
-        <small>STD TEST CASES</small>
-        <p>Functional XML export<br>flows on diagrams.net.</p>
-        <a data-modal="std" class="sq" aria-label="View STD Test Cases">
-          <svg viewBox="0 0 20 20" fill="none">
-            <path d="M6 14 14 6M7 6h7v7" stroke="#fbeee3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </a>
+      <div class="nav-wrap">
+        <nav class="nav" aria-label="Main navigation">
+          <button type="button" class="nav-link" data-modal="experience" data-i18n="navExp">Experience</button>
+          <button type="button" class="nav-link" data-modal="profile" data-i18n="navProfile">Profile</button>
+          <button type="button" class="nav-link" data-modal="projects" data-i18n="navProjects">Projects</button>
+          <button type="button" class="nav-link" data-modal="std" data-i18n="navStd">STD Docs</button>
+          <button type="button" class="lang-btn" id="langToggle" aria-label="Switch language">עב</button>
+          <a class="cv-pill" href="DmitryTorosyantzCV.pdf" download="DmitryTorosyantzCV.pdf" data-i18n="cvBtn">CV ↓</a>
+          <button type="button" class="burger" id="topMenuBtn" aria-expanded="false" aria-controls="topMenuDropdown" aria-label="Open menu">
+            <span class="burger-lines"><span></span><span></span></span>
+          </button>
+        </nav>
+
+        <div class="dropdown" id="topMenuDropdown" role="menu">
+          <button type="button" class="drop-item primary" data-modal="experience" role="menuitem">
+            <span data-i18n="menuExp">Work Experience Page</span>
+            <span class="drop-tag">EXP · 8</span>
+          </button>
+          <button type="button" class="drop-item" data-modal="std" role="menuitem">
+            <span data-i18n="menuStd">STD Docs (Empty Slot)</span>
+            <span class="drop-tag">STD</span>
+          </button>
+          <button type="button" class="drop-item" data-modal="projects" role="menuitem">
+            <span data-i18n="menuProjects">My QA Projects (Slots)</span>
+            <span class="drop-tag">PROJ</span>
+          </button>
+          <button type="button" class="drop-item" data-modal="profile" role="menuitem">
+            <span data-i18n="menuProfile">Profile &amp; Core Strengths</span>
+            <span class="drop-tag">QA-BG</span>
+          </button>
+          <button type="button" class="drop-item" data-modal="interview" role="menuitem">
+            <span data-i18n="menuInterview">Interview &amp; Links</span>
+            <span class="drop-tag">MAIL</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero-inner">
+      <h1 class="head">
+        <span class="accent" data-i18n="heroAccent">Precision</span>
+        <span class="indent" data-i18n="heroLine2">Software Testing That Breaks</span>
+        <span data-i18n="heroLine3">Every Bug.</span>
+      </h1>
+
+      <div class="hero-mid">
+        <div class="skills-box">
+          <p class="skills-title" data-i18n="skillsHeading">
+            <u>Dmitry.T. QA — Core QA Skills</u>
+          </p>
+          <div class="skills-chips" aria-label="QA Skills">
+            <span class="skill-chip">Jira</span>
+            <span class="skill-chip">HTML</span>
+            <span class="skill-chip">CSS</span>
+            <span class="skill-chip">STD</span>
+            <span class="skill-chip">STP</span>
+            <span class="skill-chip" data-i18n="skillManual">Manual QA</span>
+            <span class="skill-chip" data-i18n="skillAuto">Automation</span>
+            <span class="skill-chip">AI Integration</span>
+            <span class="skill-chip">SQL</span>
+            <span class="skill-chip">API Testing</span>
+          </div>
+        </div>
+
+        <button type="button" class="card" data-modal="std">
+          <span class="thumb" aria-hidden="true"></span>
+          <p data-i18n="cardStd">STD Docs<br>Empty for upcoming work.</p>
+          <span class="sq">↗</span>
+        </button>
       </div>
 
-      <div class="vsep fade"></div>
+      <div class="hero-bottom">
+        <button type="button" class="duo-card" data-modal="interview" title="Book interview">
+          <img src="me-editorial.jpeg" alt="Dmitry.T. QA — QA Engineer">
+        </button>
 
-      <div class="stat s2 fade">
-        <b>100%</b>
-        <small>QUALITY FOCUS</small>
-        <p>Rafael, Dan Hotels, and industrial precision.</p>
-        <a data-modal="about" class="sq" aria-label="About background">
-          <svg viewBox="0 0 20 20" fill="none">
-            <path d="M6 14 14 6M7 6h7v7" stroke="#fbeee3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </a>
+        <div class="stat">
+          <b>8</b>
+          <small data-i18n="statExpLabel">EXPERIENCE ITEMS</small>
+          <p data-i18n="statExpDesc">Maolac, Poltek Rafael, Rafael, Dan Hotels &amp; more.</p>
+          <div class="stat-actions">
+            <button type="button" class="mini-btn" data-modal="experience" data-i18n="openExp">Open Experience Page</button>
+          </div>
+        </div>
+
+        <div class="stat">
+          <b>0</b>
+          <small data-i18n="statStdLabel">PUBLISHED STD DOCS</small>
+          <p data-i18n="statStdDesc">Placeholder slot ready for future STD documents.</p>
+          <div class="stat-actions">
+            <button type="button" class="mini-btn" data-modal="projects" data-i18n="openProjects">Projects Section</button>
+          </div>
+        </div>
+
+        <button type="button" class="cta" data-modal="interview">
+          <span data-i18n="ctaBtn">Book Interview &amp; CV</span>
+          <span class="sq">↗</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL: Experience -->
+  <div class="modal-backdrop" id="modal-experience" aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-labelledby="title-experience">
+      <div class="modal-header">
+        <h2 id="title-experience" data-i18n="expTitle">Work Experience — Individual Roles &amp; QA Links</h2>
+        <button type="button" class="modal-close" data-close aria-label="Close">&times;</button>
+      </div>
+      <div class="job-timeline">
+        <article class="job-card">
+          <div class="job-top">
+            <span class="job-id">EXP-01</span>
+            <h3 class="job-title">Maolac</h3>
+            <span class="job-role" data-i18n="exp1Role">Protein Production · GEA, UF, MF, CIP, Drying &amp; Pasteurization</span>
+          </div>
+          <p data-i18n="exp1Desc">Protein production operations (GEA, UF, MF, CIP, drying, pasteurization), sampling, form filling, and routine logging.</p>
+          <div class="qa-bridge" data-i18n="exp1Qa"><strong>QA Link:</strong> Data accuracy, complete form entries, sample-to-record traceability, and state verification.</div>
+        </article>
+        <article class="job-card">
+          <div class="job-top">
+            <span class="job-id">EXP-02</span>
+            <h3 class="job-title">Poltek Rafael</h3>
+            <span class="job-role" data-i18n="exp2Role">Production &amp; Assembly · Sensitive Components</span>
+          </div>
+          <p data-i18n="exp2Desc">Production and assembly of sensitive components under strict procedures.</p>
+          <div class="qa-bridge" data-i18n="exp2Qa"><strong>QA Link:</strong> Strict procedure compliance, spec alignment, and release gate checks.</div>
+        </article>
+        <article class="job-card">
+          <div class="job-top">
+            <span class="job-id">EXP-03</span>
+            <h3 class="job-title">Rafael</h3>
+            <span class="job-role" data-i18n="exp3Role">Mechanical Assembly &amp; Inspection</span>
+          </div>
+          <p data-i18n="exp3Desc">Mechanical assembly and inspection in an industrial environment.</p>
+          <div class="qa-bridge" data-i18n="exp3Qa"><strong>QA Link:</strong> Spec adherence, tolerance boundary checks, and revision regression.</div>
+        </article>
+        <article class="job-card">
+          <div class="job-top">
+            <span class="job-id">EXP-04</span>
+            <h3 class="job-title">Dan Hotels</h3>
+            <span class="job-role" data-i18n="exp4Role">Security &amp; Duty Supervision</span>
+          </div>
+          <p data-i18n="exp4Desc">Security and duty supervision in a busy hotel, incident response, and shift handovers.</p>
+          <div class="qa-bridge" data-i18n="exp4Qa"><strong>QA Link:</strong> Pressure handling, fast reproduction, incident logging, and blocker triage.</div>
+        </article>
+        <article class="job-card">
+          <div class="job-top">
+            <span class="job-id">EXP-05</span>
+            <h3 class="job-title" data-i18n="exp5Title">Mental Health Hostel</h3>
+            <span class="job-role" data-i18n="exp5Role">Protocol-Driven Care</span>
+          </div>
+          <p data-i18n="exp5Desc">Protocol-driven care, medication accuracy, and structured documentation.</p>
+          <div class="qa-bridge" data-i18n="exp5Qa"><strong>QA Link:</strong> Negative testing, catching silent mismatches, and precondition checks.</div>
+        </article>
+        <article class="job-card">
+          <div class="job-top">
+            <span class="job-id">EXP-06</span>
+            <h3 class="job-title" data-i18n="exp6Title">Military Kitchen Leadership</h3>
+            <span class="job-role" data-i18n="exp6Role">Team Lead (~12 Soldiers)</span>
+          </div>
+          <p data-i18n="exp6Desc">Leading a team (~12 soldiers), task assignment, and daily readiness checks.</p>
+          <div class="qa-bridge" data-i18n="exp6Qa"><strong>QA Link:</strong> Test coverage planning, dependency sync, and clear pass/fail reporting.</div>
+        </article>
+        <article class="job-card">
+          <div class="job-top">
+            <span class="job-id">EXP-07</span>
+            <h3 class="job-title" data-i18n="exp7Title">Kitchens &amp; Restaurants</h3>
+            <span class="job-role" data-i18n="exp7Role">Peak-Hour Operations &amp; Hygiene</span>
+          </div>
+          <p data-i18n="exp7Desc">Peak-hour operations, hygiene compliance, stock rotation, and procedure checks.</p>
+          <div class="qa-bridge" data-i18n="exp7Qa"><strong>QA Link:</strong> Pressure resilience, load/edge-case behavior, and handoff integrity.</div>
+        </article>
+        <article class="job-card">
+          <div class="job-top">
+            <span class="job-id">EDU-01</span>
+            <h3 class="job-title" data-i18n="exp8Title">Aircraft Mechanics Studies</h3>
+            <span class="job-role" data-i18n="exp8Role">Technical Foundation</span>
+          </div>
+          <p data-i18n="exp8Desc">Assembly diagnostics and systematic fault isolation.</p>
+          <div class="qa-bridge" data-i18n="exp8Qa"><strong>QA Link:</strong> Root-cause analysis (RCA), separating symptoms from defects, and reproducible steps.</div>
+        </article>
+      </div>
+      <div class="modal-links">
+        <button type="button" class="modal-link-btn primary" data-modal="profile" data-i18n="openProfileBtn">Open Profile &amp; Strengths ↗</button>
+        <a class="modal-link-btn" href="DmitryTorosyantzCV.pdf" download="DmitryTorosyantzCV.pdf" data-i18n="downloadCv">Download CV (PDF) ↓</a>
       </div>
     </div>
-  </main>
+  </div>
 
   <!-- MODAL: Projects -->
   <div class="modal-backdrop" id="modal-projects" aria-hidden="true">
     <div class="modal-panel" role="dialog" aria-labelledby="title-projects">
       <div class="modal-header">
-        <h2 id="title-projects">QA Projects, Automation &amp; AI Stack</h2>
-        <button class="modal-close" data-close aria-label="Close">&times;</button>
+        <h2 id="title-projects" data-i18n="projTitle">My QA Projects — Dedicated Space</h2>
+        <button type="button" class="modal-close" data-close aria-label="Close">&times;</button>
       </div>
-      <div class="modal-body">
-        <p>Hands-on testing deliverables combining manual STD rigor, test automation scripts, AI-assisted triage, SQL verification, and API checks.</p>
-        <div class="modal-grid">
-          <div class="modal-card">
-            <span class="tag">Automation</span>
-            <h3>E2E &amp; Regression Suites</h3>
-            <p>Automated UI and regression flows (Playwright / Selenium / CI pipelines), smoke checks, and deterministic selectors to cut release risk.</p>
-          </div>
-          <div class="modal-card">
-            <span class="tag">AI Integration</span>
-            <h3>AI-Assisted QA Workflows</h3>
-            <p>Using LLMs for edge-case brainstorming, test-data synthesis, log/failure clustering, and flaky-test root-cause drafting with human QA gates.</p>
-          </div>
-          <div class="modal-card">
-            <span class="tag">STD / Functional</span>
-            <h3>diagrams.net XML Export</h3>
-            <p>Authored Software Test Description (STD) covering TC-01, TC-02, and TC-03 for XML export integrity, compression toggles, and valid file output.</p>
-          </div>
-          <div class="modal-card">
-            <span class="tag">API &amp; Database</span>
-            <h3>REST API &amp; SQL Integrity</h3>
-            <p>Status and schema assertions (200, 400, 404, 500), auth headers, and SQL checks (SELECT, JOIN, GROUP BY) against UI state.</p>
-          </div>
+      <p style="margin-bottom:14px; color:var(--muted);" data-i18n="projSubtitle">Dedicated slots reserved for your upcoming QA automation, API, and AI projects.</p>
+      <div class="modal-grid">
+        <div class="modal-card slot-empty">
+          <span class="tag">SLOT 01 · EMPTY</span>
+          <h3 data-i18n="slot1Title">Upcoming Project #1</h3>
+          <p data-i18n="slot1Desc">Add repository link, test scope, and execution summary once completed.</p>
         </div>
-        <div class="modal-links">
-          <a class="modal-link-btn primary" data-cv-download href="DmitryTorosyantzCV.pdf" download="DmitryTorosyantzCV.pdf">
-            Download CV (PDF) ↓
-          </a>
-          <button class="modal-link-btn" type="button" data-modal="interview">
-            Schedule Interview ↗
-          </button>
-          <a class="modal-link-btn" href="https://www.linkedin.com/in/dmitry-torosyantz-360b97450" target="_blank" rel="noopener noreferrer">
-            LinkedIn Profile ↗
-          </a>
-          <a class="modal-link-btn" href="https://github.com/dimator-glitch/QA-Portfoilo" target="_blank" rel="noopener noreferrer">
-            Repository ↗
-          </a>
+        <div class="modal-card slot-empty">
+          <span class="tag">SLOT 02 · EMPTY</span>
+          <h3 data-i18n="slot2Title">Upcoming Project #2</h3>
+          <p data-i18n="slot2Desc">Add automation framework, CI pipeline badge, and bug report highlights.</p>
+        </div>
+        <div class="modal-card slot-empty">
+          <span class="tag">SLOT 03 · EMPTY</span>
+          <h3 data-i18n="slot3Title">Upcoming Project #3</h3>
+          <p data-i18n="slot3Desc">Add AI-assisted QA workflow or API/SQL validation case study.</p>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- MODAL: STD / Docs -->
+  <!-- MODAL: Profile -->
+  <div class="modal-backdrop" id="modal-profile" aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-labelledby="title-profile">
+      <div class="modal-header">
+        <h2 id="title-profile" data-i18n="profileTitle">Technical Background | Manufacturing | Aspiring QA Engineer</h2>
+        <button type="button" class="modal-close" data-close aria-label="Close">&times;</button>
+      </div>
+      <p data-i18n="profileIntro">Hands-on experience in technical production, manufacturing, and assembly, with a strong focus on quality, precision, and process compliance.</p>
+      <ul class="strengths-list">
+        <li>Jira · Defect &amp; Sprint Tracking</li>
+        <li>HTML &amp; CSS · UI Inspection</li>
+        <li>STD &amp; STP · Test Documentation</li>
+        <li>Quality Control &amp; Inspection</li>
+        <li>Analytical &amp; Critical Thinking</li>
+        <li>Root-Cause Analysis (RCA)</li>
+        <li>SQL, API &amp; AI-Assisted QA</li>
+      </ul>
+      <div class="modal-grid">
+        <div class="modal-card"><span class="tag">QA STACK</span><h3>Jira · HTML · CSS · STD · STP</h3><p data-i18n="stack1">Structured test planning, test descriptions, boundary checks, and defect tracking.</p></div>
+        <div class="modal-card"><span class="tag">NEXT-GEN</span><h3>Automation · AI · SQL / API</h3><p data-i18n="stack2">Deterministic regression, AI-assisted triage, and data verification.</p></div>
+      </div>
+      <div class="modal-links">
+        <button type="button" class="modal-link-btn primary" data-modal="experience" data-i18n="openExp">Open Experience Page</button>
+        <a class="modal-link-btn" href="DmitryTorosyantzCV.pdf" download="DmitryTorosyantzCV.pdf" data-i18n="downloadCv">Download CV (PDF) ↓</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: STD Docs (Empty placeholder for future work) -->
   <div class="modal-backdrop" id="modal-std" aria-hidden="true">
     <div class="modal-panel" role="dialog" aria-labelledby="title-std">
       <div class="modal-header">
-        <h2 id="title-std">STD — diagrams.net XML Export</h2>
-        <button class="modal-close" data-close aria-label="Close">&times;</button>
+        <h2 id="title-std" data-i18n="stdModalTitle">STD Documents — Placeholder</h2>
+        <button type="button" class="modal-close" data-close aria-label="Close">&times;</button>
       </div>
-      <div class="modal-body">
-        <p>Summary of functional test cases drafted for the XML export feature on <strong>diagrams.net</strong>:</p>
-        <table class="std-table">
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Test Scenario</th>
-              <th>Expected Result</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>TC-01</strong></td>
-              <td>Export a standard diagram to XML with default settings</td>
-              <td>Valid <code>.xml</code> file downloads containing all shapes, text, and connector coordinates.</td>
-              <td><span class="badge-pass">Verified</span></td>
-            </tr>
-            <tr>
-              <td><strong>TC-02</strong></td>
-              <td>Export with Compression enabled vs. disabled</td>
-              <td>Uncompressed output shows readable XML tags; compressed output re-imports identically without data loss.</td>
-              <td><span class="badge-pass">Verified</span></td>
-            </tr>
-            <tr>
-              <td><strong>TC-03</strong></td>
-              <td>Export an empty canvas / boundary case</td>
-              <td>System handles empty state gracefully without crashing, exporting a valid minimal XML header or warning.</td>
-              <td><span class="badge-pass">Verified</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL: About -->
-  <div class="modal-backdrop" id="modal-about" aria-hidden="true">
-    <div class="modal-panel" role="dialog" aria-labelledby="title-about">
-      <div class="modal-header">
-        <h2 id="title-about">Dmitry.T. Qa — Background &amp; CV</h2>
-        <button class="modal-close" data-close aria-label="Close">&times;</button>
-      </div>
-      <div class="modal-body">
-        <p>Detail-oriented QA engineer transitioning from high-precision industrial environments and operational leadership into Software Quality Assurance, automation, and AI-enabled testing.</p>
-        <div class="modal-grid">
-          <div class="modal-card">
-            <span class="tag">Defense &amp; Assembly</span>
-            <h3>Rafael</h3>
-            <p>Production and precision assembly of confidential components under strict quality assurance standards and compliance protocols.</p>
-          </div>
-          <div class="modal-card">
-            <span class="tag">Operations &amp; QC</span>
-            <h3>Maolac (Protein Production)</h3>
-            <p>Operating industrial GEA, UF, MF, CIP, drying, and pasteurization systems with sample testing and structured form documentation.</p>
-          </div>
-          <div class="modal-card">
-            <span class="tag">Automation &amp; AI</span>
-            <h3>Modern QA Toolchain</h3>
-            <p>Automated regression checks, API/SQL assertions, and AI-assisted test coverage &amp; triage workflows validated with strict human QA gates.</p>
-          </div>
-          <div class="modal-card">
-            <span class="tag">Leadership &amp; Mechanics</span>
-            <h3>Dan Hotels, Military &amp; Aviation</h3>
-            <p>Calm execution under pressure, team coordination, mechanical root-cause diagnostics, and Git/STD/STP documentation.</p>
-          </div>
-        </div>
-        <div class="modal-links">
-          <a class="modal-link-btn primary" data-cv-download href="DmitryTorosyantzCV.pdf" download="DmitryTorosyantzCV.pdf">
-            Download CV (PDF) ↓
-          </a>
-          <button class="modal-link-btn" type="button" data-modal="interview">
-            Book Interview ↗
-          </button>
-          <a class="modal-link-btn" href="https://www.linkedin.com/in/dmitry-torosyantz-360b97450" target="_blank" rel="noopener noreferrer">
-            LinkedIn Profile ↗
-          </a>
+      <div class="modal-grid">
+        <div class="modal-card slot-empty">
+          <span class="tag">SLOT 01 · EMPTY</span>
+          <h3 data-i18n="stdEmptyTitle">No STD documents added yet</h3>
+          <p data-i18n="stdEmptyDesc">Reserved for future STD work documents and test descriptions.</p>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- MODAL: Interview & Direct Email -->
+  <!-- MODAL: Interview & Links -->
   <div class="modal-backdrop" id="modal-interview" aria-hidden="true">
     <div class="modal-panel" role="dialog" aria-labelledby="title-interview">
       <div class="modal-header">
-        <h2 id="title-interview">Schedule Interview, Email &amp; CV</h2>
-        <button class="modal-close" data-close aria-label="Close">&times;</button>
+        <h2 id="title-interview" data-i18n="ivTitle">Schedule Interview, Email &amp; Links</h2>
+        <button type="button" class="modal-close" data-close aria-label="Close">&times;</button>
       </div>
-      <div class="modal-body">
-        <p>Send a direct email or propose a job interview slot. You can also download the CV immediately or export a calendar invite (<code>.ics</code>).</p>
-
-        <form class="interview-form" id="interview-form">
-          <label>
-            Recruiter / Hiring Manager Name
-            <input type="text" id="iv-name" placeholder="Dana Cohen" required>
-          </label>
-          <label>
-            Company / Role
-            <input type="text" id="iv-company" placeholder="Acme Tech — QA Engineer">
-          </label>
-          <label>
-            Preferred Date
-            <input type="date" id="iv-date" required>
-          </label>
-          <label>
-            Preferred Time (IST) &amp; Format
-            <select id="iv-slot">
-              <option value="10:00 (Zoom / Google Meet)">10:00 — Video Call</option>
-              <option value="14:00 (On-site / Hybrid)">14:00 — On-site / Hybrid</option>
-              <option value="16:30 (Phone Screen)">16:30 — Phone Screen</option>
-            </select>
-          </label>
-          <label class="full">
-            Message / Interview Notes
-            <textarea id="iv-notes" rows="3" placeholder="Hi Dmitry, we reviewed your QA portfolio and would like to schedule an interview."></textarea>
-          </label>
-        </form>
-
-        <div class="modal-links">
-          <button class="modal-link-btn primary" type="button" id="btn-mailto">
-            Send Email / Request Interview ✉
-          </button>
-          <button class="modal-link-btn" type="button" id="btn-ics">
-            Download Calendar Invite (.ics) 📅
-          </button>
-          <a class="modal-link-btn" data-cv-download href="DmitryTorosyantzCV.pdf" download="DmitryTorosyantzCV.pdf">
-            Download CV (PDF) ↓
-          </a>
-          <button class="modal-link-btn" type="button" id="btn-copy-email">
-            Copy Email
-          </button>
-        </div>
-        <div class="form-status" id="iv-status" role="status"></div>
+      <p style="margin-bottom:12px;">Email: <strong>dima.tor@mail.ru</strong></p>
+      <form class="interview-form" id="interview-form">
+        <label><span data-i18n="lblName">Recruiter / Hiring Manager Name</span><input type="text" id="iv-name" placeholder="Dana Cohen" required></label>
+        <label><span data-i18n="lblCompany">Company / Role</span><input type="text" id="iv-company" placeholder="QA Engineer"></label>
+        <label><span data-i18n="lblDate">Preferred Date</span><input type="date" id="iv-date" required></label>
+        <label><span data-i18n="lblSlot">Preferred Time &amp; Format</span>
+          <select id="iv-slot">
+            <option value="10:00 (Zoom / Google Meet)">10:00 — Video Call</option>
+            <option value="14:00 (On-site / Hybrid)">14:00 — On-site / Hybrid</option>
+            <option value="16:30 (Phone Screen)">16:30 — Phone Screen</option>
+          </select>
+        </label>
+        <label class="full"><span data-i18n="lblNotes">Notes</span><textarea id="iv-notes" rows="3"></textarea></label>
+      </form>
+      <div class="modal-links">
+        <button type="button" class="modal-link-btn primary" id="btn-mailto" data-i18n="sendMail">Send Email ✉</button>
+        <button type="button" class="modal-link-btn" id="btn-ics">Download .ics 📅</button>
+        <button type="button" class="modal-link-btn" id="btn-copy-email">Copy dima.tor@mail.ru</button>
+        <a class="modal-link-btn" href="https://www.linkedin.com" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="modal-link-btn" href="https://dimator-glitch.github.io/QA-Portfoilo/" target="_blank" rel="noopener">GitHub Pages ↗</a>
+        <a class="modal-link-btn" href="DmitryTorosyantzCV.pdf" download="DmitryTorosyantzCV.pdf" data-i18n="downloadCv">Download CV (PDF) ↓</a>
       </div>
+      <div class="form-status" id="iv-status" role="status"></div>
     </div>
   </div>
 
   <script>
-    (function () {
-      const CONTACT_EMAIL = "dmitry.torosyantz.qa@example.com";
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const loader = document.querySelector(".loader");
-      const vid = document.getElementById("vid");
-      const vid2 = document.getElementById("vid2");
-      const FADE = 1.2;
+    (() => {
+      const CONTACT_EMAIL = "dima.tor@mail.ru";
+      const loader = document.getElementById("loader");
+      const hideLoader = () => loader?.classList.add("done");
+      setTimeout(hideLoader, 500);
+      window.addEventListener("load", () => setTimeout(hideLoader, 180));
 
-      const openModal = (id) => {
-        document.querySelectorAll(".modal-backdrop.open").forEach(el => {
-          el.classList.remove("open");
-          el.setAttribute("aria-hidden", "true");
-        });
-        const el = document.getElementById("modal-" + id);
-        if (el) {
-          el.classList.add("open");
-          el.setAttribute("aria-hidden", "false");
+      const I18N = {
+        he: {
+          navExp: "ניסיון", navProfile: "פרופיל", navProjects: "פרויקטים", navStd: "מסמכי STD", cvBtn: "קורות חיים ↓",
+          menuExp: "עמוד ניסיון תעסוקתי", menuStd: "מסמכי STD (ריק)",
+          menuProjects: "הפרויקטים שלי (מקום שמור)", menuProfile: "פרופיל וחוזקות QA", menuInterview: "ראיון, מייל וקישורים",
+          heroAccent: "דיוק", heroLine2: "בדיקות תוכנה ששוברות", heroLine3: "כל באג.",
+          skillsHeading: "<u>Dmitry.T. QA — כישורי QA מרכזיים</u>",
+          skillManual: "בדיקות ידניות", skillAuto: "אוטומציה",
+          cardStd: "מסמכי STD<br>מקום ריק לעבודות עתידיות.",
+          statExpLabel: "מקומות עבודה והכשרה", statExpDesc: "Maolac, פולטק רפאל, רפאל, מלונות דן ועוד.", openExp: "פתח עמוד ניסיון",
+          statStdLabel: "מסמכי STD שפורסמו", statStdDesc: "מקום שמור להוספת מסמכי STD בהמשך.", openProjects: "למקום הפרויקטים",
+          ctaBtn: "תיאום ראיון וקורות חיים",
+          expTitle: "ניסיון תעסוקתי — כל מקום בנפרד + קשר ל-QA",
+          exp1Role: "ייצור חלבון · GEA, UF, MF, CIP, ייבוש ופסטור",
+          exp1Desc: "עבודה על קווי ייצור חלבון (GEA, UF, MF, CIP, ייבוש ופסטור), דגימות, מילוי טפסים ותיעוד שוטף.",
+          exp1Qa: "<strong>קשר ל-QA:</strong> דיוק בנתונים, מילוי טפסים ללא השמטות, עקיבות דגימה-לדוח ואימות מעברי מצב.",
+          exp2Role: "ייצור והרכבה · רכיבים רגישים",
+          exp2Desc: "ייצור והרכבה של רכיבים רגישים תחת נהלים מחמירים.",
+          exp2Qa: "<strong>קשר ל-QA:</strong> שמירת נהלים ללא קיצורי דרך, התאמה למפרט ושערי בדיקה לפני שחרור.",
+          exp3Role: "הרכבה מכנית ובקרה",
+          exp3Desc: "הרכבה מכנית ובקרה בסביבה תעשייתית.",
+          exp3Qa: "<strong>קשר ל-QA:</strong> עבודה לפי מפרט, בדיקות גבול (סבילות) ובדיקות רגרסיה בין גרסאות.",
+          exp4Role: "אבטחה וניהול תורנות",
+          exp4Desc: "אבטחה וניהול תורנות באתר עמוס, תגובה לאירועים והעברת משמרות.",
+          exp4Qa: "<strong>קשר ל-QA:</strong> עמידה בלחצים, שחזור מהיר של תקלות, תיעוד אירועים ותיעדוף חוסמים.",
+          exp5Title: "הוסטל לבריאות הנפש", exp5Role: "עבודה לפי פרוטוקולים",
+          exp5Desc: "עבודה לפי פרוטוקולים קבועים, דיוק במתן טיפול ותיעוד מסודר.",
+          exp5Qa: "<strong>קשר ל-QA:</strong> בדיקות שליליות, איתור אי-התאמות שקטות ובדיקת תנאים מקדימים.",
+          exp6Title: "פיקוד על מטבח צבאי", exp6Role: "ראש צוות (~12 חיילים)",
+          exp6Desc: "הובלת צוות (~12 חיילים), חלוקת משימות ובדיקות מוכנות יומיות.",
+          exp6Qa: "<strong>קשר ל-QA:</strong> תכנון כיסוי בדיקות, סנכרון תלויות ודיווח תוצאות ברור.",
+          exp7Title: "מטבחים ומסעדות", exp7Role: "תפעול בשעות עומס והיגיינה",
+          exp7Desc: "תפעול בשעות עומס, שמירת היגיינה, ניהול מלאי ועמידה בנהלים.",
+          exp7Qa: "<strong>קשר ל-QA:</strong> עמידה בלחצים, מצבי קצה של עומס (Peak/Load) ומניעת תקלות בהעברות.",
+          exp8Title: "לימודי מכניקת מטוסים", exp8Role: "רקע טכני",
+          exp8Desc: "אבחון מכלולים ואיתור תקלות לפי שיטה הנדסית.",
+          exp8Qa: "<strong>קשר ל-QA:</strong> חקר שורש (RCA), הפרדה בין סימפטום לבאג ושלבי שחזור מדויקים.",
+          openProfileBtn: "פרופיל וחוזקות ↗", downloadCv: "הורדת קורות חיים (PDF) ↓",
+          projTitle: "הפרויקטים שלי — מקום שמור להמשך",
+          projSubtitle: "מקומות ייעודיים לפרויקטי האוטומציה, ה-API וה-AI שלך.",
+          slot1Title: "פרויקט עתידי #1", slot1Desc: "כאן תוסיף קישור לריפו, היקף בדיקות וסיכום ריצה.",
+          slot2Title: "פרויקט עתידי #2", slot2Desc: "כאן תוסיף תשתית אוטומציה, CI ודוגמאות באגים.",
+          slot3Title: "פרויקט עתידי #3", slot3Desc: "כאן תוסיף שילוב AI ב-QA או בדיקות API/SQL.",
+          profileTitle: "רקע טכני | ייצור | מהנדס QA בהתהוות",
+          profileIntro: "ניסיון מעשי בייצור, הרכבה ובקרה טכנית עם דגש על דיוק, תיעוד ועמידה בתהליכים.",
+          stack1: "תכנון בדיקות ב-Jira, כתיבת STD/STP, בדיקות גבול ותיעוד באגים.",
+          stack2: "בדיקות רגרסיה, טריאז׳ בעזרת AI ואימות נתונים ב-SQL/API.",
+          stdModalTitle: "מסמכי STD — מקום שמור",
+          stdEmptyTitle: "עדיין לא נוספו מסמכי STD",
+          stdEmptyDesc: "מקום ריק להוספת מסמכי עבודה ו-STD בהמשך.",
+          ivTitle: "תיאום ראיון, מייל וקישורים",
+          lblName: "שם המגייס / מנהל", lblCompany: "חברה / תפקיד", lblDate: "תאריך מועדף", lblSlot: "שעה ופורמט", lblNotes: "הערות",
+          sendMail: "שלח מייל ✉"
         }
       };
 
-      const closeAllModals = () => {
-        document.querySelectorAll(".modal-backdrop.open").forEach(el => {
-          el.classList.remove("open");
-          el.setAttribute("aria-hidden", "true");
+      const EN_DEFAULT = {};
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        EN_DEFAULT[el.getAttribute("data-i18n")] = el.innerHTML;
+      });
+
+      let currentLang = "en";
+      const langBtn = document.getElementById("langToggle");
+      const applyLang = (lang) => {
+        currentLang = lang;
+        const isHe = lang === "he";
+        document.documentElement.lang = isHe ? "he" : "en";
+        document.documentElement.dir = isHe ? "rtl" : "ltr";
+        if (langBtn) langBtn.textContent = isHe ? "EN" : "עב";
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          el.innerHTML = isHe && I18N.he[key] ? I18N.he[key] : (EN_DEFAULT[key] || el.innerHTML);
         });
       };
+      langBtn?.addEventListener("click", () => applyLang(currentLang === "en" ? "he" : "en"));
 
-      document.querySelectorAll("[data-modal]").forEach(btn => {
-        btn.addEventListener("click", (e) => {
+      const menuBtn = document.getElementById("topMenuBtn");
+      const dropdown = document.getElementById("topMenuDropdown");
+      const setMenu = (open) => {
+        dropdown?.classList.toggle("open", open);
+        menuBtn?.setAttribute("aria-expanded", String(open));
+      };
+      menuBtn?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setMenu(!dropdown?.classList.contains("open"));
+      });
+
+      const openModal = (id) => {
+        setMenu(false);
+        document.querySelectorAll(".modal-backdrop.open").forEach((m) => {
+          m.classList.remove("open");
+          m.setAttribute("aria-hidden", "true");
+        });
+        const target = document.getElementById("modal-" + id);
+        if (!target) return;
+        const panel = target.querySelector(".modal-panel");
+        if (panel) panel.scrollTop = 0;
+        target.classList.add("open");
+        target.setAttribute("aria-hidden", "false");
+        document.body.classList.add("modal-open");
+      };
+
+      const closeModals = () => {
+        document.querySelectorAll(".modal-backdrop.open").forEach((m) => {
+          m.classList.remove("open");
+          m.setAttribute("aria-hidden", "true");
+        });
+        document.body.classList.remove("modal-open");
+      };
+
+      document.querySelectorAll("[data-modal]").forEach((el) => {
+        el.addEventListener("click", (e) => {
           e.preventDefault();
-          openModal(btn.getAttribute("data-modal"));
+          openModal(el.getAttribute("data-modal"));
         });
       });
-
-      document.querySelectorAll("[data-close]").forEach(btn => {
-        btn.addEventListener("click", closeAllModals);
+      document.querySelectorAll("[data-close]").forEach((el) => el.addEventListener("click", closeModals));
+      document.querySelectorAll(".modal-backdrop").forEach((b) => {
+        b.addEventListener("click", (e) => { if (e.target === b) closeModals(); });
       });
-
-      document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
-        backdrop.addEventListener("click", (e) => {
-          if (e.target === backdrop) closeAllModals();
-        });
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest(".nav-wrap")) setMenu(false);
       });
-
       window.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") closeAllModals();
+        if (e.key === "Escape") { setMenu(false); closeModals(); }
       });
 
-      const statusEl = document.getElementById("iv-status");
-
-      document.querySelectorAll("[data-cv-download]").forEach(link => {
-        link.addEventListener("click", async (e) => {
-          if (window.location.protocol === "file:") return;
+      const copyTextSafe = async (text) => {
+        if (navigator.clipboard?.writeText) {
           try {
-            const res = await fetch(link.getAttribute("href"), { method: "HEAD" });
-            if (!res.ok) {
-              e.preventDefault();
-              openModal("interview");
-              if (statusEl) statusEl.textContent = "CV file (DmitryTorosyantzCV.pdf) not uploaded to root yet.";
-            }
-          } catch {
-            // Allow default download attempt
-          }
-        });
-      });
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch {}
+        }
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand("copy"); } catch {}
+        ta.remove();
+        return ok;
+      };
 
       const ivDate = document.getElementById("iv-date");
-      if (ivDate) {
-        const tomorrow = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
-        ivDate.value = tomorrow;
-      }
+      if (ivDate) ivDate.value = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+      const statusEl = document.getElementById("iv-status");
 
-      const buildInterviewPayload = () => {
-        const name = (document.getElementById("iv-name")?.value || "Hiring Manager").trim();
-        const company = (document.getElementById("iv-company")?.value || "QA Interview").trim();
-        const date = document.getElementById("iv-date")?.value || "";
-        const slot = document.getElementById("iv-slot")?.value || "10:00";
-        const notes = (document.getElementById("iv-notes")?.value || "").trim();
-        const subject = `QA Interview Invitation — ${company}`;
-        const body = [
-          `Hello Dmitry,`,
-          ``,
-          `${name} (${company}) would like to schedule an interview.`,
-          `Proposed date: ${date || "TBD"}`,
-          `Time & format: ${slot}`,
-          notes ? `Notes: ${notes}` : ``
-        ].filter(Boolean).join("\n");
-        return { name, company, date, slot, notes, subject, body };
-      };
+      const getPayload = () => ({
+        name: (document.getElementById("iv-name")?.value || "Hiring Manager").trim(),
+        company: (document.getElementById("iv-company")?.value || "QA Role").trim(),
+        date: document.getElementById("iv-date")?.value || "TBD",
+        slot: document.getElementById("iv-slot")?.value || "10:00",
+        notes: (document.getElementById("iv-notes")?.value || "").trim()
+      });
 
       document.getElementById("btn-mailto")?.addEventListener("click", () => {
-        const p = buildInterviewPayload();
-        window.location.href = `mailto:${encodeURIComponent(CONTACT_EMAIL)}?subject=${encodeURIComponent(p.subject)}&body=${encodeURIComponent(p.body)}`;
-        if (statusEl) statusEl.textContent = "Opened your email client with the interview details.";
+        const p = getPayload();
+        const subject = `QA Interview — ${p.company}`;
+        const body = `Hello Dmitry,\n${p.name} (${p.company}) wants to schedule an interview on ${p.date} at ${p.slot}.\n${p.notes}`;
+        window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        if (statusEl) statusEl.textContent = currentLang === "he" ? "נפתח לקוח המייל." : "Opened mail client.";
       });
 
       document.getElementById("btn-copy-email")?.addEventListener("click", async () => {
-        try {
-          await navigator.clipboard.writeText(CONTACT_EMAIL);
-          if (statusEl) statusEl.textContent = `Copied ${CONTACT_EMAIL} to clipboard.`;
-        } catch {
-          if (statusEl) statusEl.textContent = CONTACT_EMAIL;
+        const ok = await copyTextSafe(CONTACT_EMAIL);
+        if (statusEl) {
+          statusEl.textContent = ok
+            ? (currentLang === "he" ? `הועתק ${CONTACT_EMAIL}` : `Copied ${CONTACT_EMAIL}`)
+            : CONTACT_EMAIL;
         }
       });
 
       document.getElementById("btn-ics")?.addEventListener("click", () => {
-        const p = buildInterviewPayload();
-        const cleanDate = (p.date || "20261223").replace(/-/g, "");
-        const hourMatch = p.slot.match(/(\d{2}):(\d{2})/);
-        const hh = hourMatch ? hourMatch[1] : "10";
-        const mm = hourMatch ? hourMatch[2] : "00";
-        const startStamp = `${cleanDate}T${hh}${mm}00`;
-        const endHour = String((parseInt(hh, 10) + 1) % 24).padStart(2, "0");
-        const endStamp = `${cleanDate}T${endHour}${mm}00`;
-
-        const ics = [
-          "BEGIN:VCALENDAR",
-          "VERSION:2.0",
-          "PRODID:-//Dmitry.T. Qa//Portfolio//EN",
-          "BEGIN:VEVENT",
-          `DTSTART:${startStamp}`,
-          `DTEND:${endStamp}`,
-          `SUMMARY:${p.subject}`,
-          `DESCRIPTION:Candidate: Dmitry.T. Qa | Contact: ${p.name} | ${p.notes.replace(/\n/g, " ")}`,
-          "END:VEVENT",
-          "END:VCALENDAR"
-        ].join("\r\n");
-
-        const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
+        const p = getPayload();
+        const d = p.date.replace(/-/g, "") || "20261229";
+        const m = p.slot.match(/(\d{2}):(\d{2})/) || ["10:00", "10", "00"];
+        const start = `${d}T${m[1]}${m[2]}00`;
+        const end = `${d}T${String((parseInt(m[1], 10) + 1) % 24).padStart(2, "0")}${m[2]}00`;
+        const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "BEGIN:VEVENT", `DTSTART:${start}`, `DTEND:${end}`, `SUMMARY:QA Interview — ${p.company}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+        const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
         const a = document.createElement("a");
         a.href = url;
         a.download = "Dmitry_QA_Interview.ics";
         a.click();
         URL.revokeObjectURL(url);
-        if (statusEl) statusEl.textContent = "Downloaded Dmitry_QA_Interview.ics.";
       });
 
-      if (reduced) {
-        if (loader) loader.remove();
-        return;
-      }
-
-      document.documentElement.classList.add("js-intro");
-
-      vid.addEventListener("loadeddata", () => {
-        vid.classList.add("on");
-      }, { once: true });
-
-      let started = false;
-      let anims = [];
-
-      function buildTimeline() {
-        const ease = "cubic-bezier(.16,1,.3,1)";
-        const easeIO = "cubic-bezier(.65,0,.35,1)";
-
-        if (loader) {
-          const lAnim = loader.animate(
-            [{ clipPath: "inset(0 0 0 0)" }, { clipPath: "inset(100% 0 0 0)" }],
-            { delay: 1050, duration: 600, easing: easeIO, fill: "forwards" }
-          );
-          lAnim.pause();
-          lAnim.onfinish = () => loader.remove();
-          anims.push(lAnim);
-        }
-
-        const words = document.querySelectorAll(".w > span");
-        const wordDelays = [1450, 1750, 1950, 2100, 2250, 2450, 2600];
-        words.forEach((el, i) => {
-          const a = el.animate(
-            [{ transform: "translateY(112%)" }, { transform: "translateY(0)" }],
-            { delay: wordDelays[i] || 1450 + i * 160, duration: 700, easing: ease, fill: "forwards" }
-          );
-          a.pause();
-          anims.push(a);
-        });
-
-        const fades = document.querySelectorAll(".fade");
-        fades.forEach((el, i) => {
-          const a = el.animate(
-            [
-              { opacity: 0, transform: "translateY(14px)" },
-              { opacity: 1, transform: "translateY(0)" }
-            ],
-            { delay: 1700 + i * 80, duration: 800, easing: ease, fill: "forwards" }
-          );
-          a.pause();
-          anims.push(a);
-        });
-
-        const rule = document.querySelector(".rule");
-        if (rule) {
-          const rAnim = rule.animate(
-            [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
-            { delay: 2050, duration: 900, easing: easeIO, fill: "forwards" }
-          );
-          rAnim.pause();
-          anims.push(rAnim);
-        }
-
-        Promise.all(anims.map(a => a.finished)).then(() => {
-          document.documentElement.classList.remove("js-intro");
-        });
-      }
-
-      function startLoop() {
-        let cur = vid;
-        let nxt = vid2;
-        let busy = false;
-
-        function tick() {
-          if (!busy && cur.duration && cur.currentTime >= cur.duration - FADE) {
-            busy = true;
-            nxt.getAnimations().forEach(a => a.cancel());
-            nxt.style.opacity = "0";
-            nxt.currentTime = 0;
-            nxt.style.zIndex = 2;
-            cur.style.zIndex = 1;
-
-            nxt.play().then(() => {
-              const fadeIn = nxt.animate(
-                [{ opacity: 0 }, { opacity: 1 }],
-                { duration: FADE * 1000, easing: "ease-in-out", fill: "forwards" }
-              );
-              fadeIn.onfinish = () => {
-                nxt.style.opacity = "1";
-                cur.pause();
-                const tmp = cur;
-                cur = nxt;
-                nxt = tmp;
-                busy = false;
-              };
-            }).catch(() => {
-              busy = false;
-            });
-          }
-          requestAnimationFrame(tick);
-        }
-        requestAnimationFrame(tick);
-      }
-
-      function start() {
-        if (started) return;
-        started = true;
-        buildTimeline();
-        anims.forEach(a => a.play());
-
-        setTimeout(() => {
-          vid.play().then(() => {
-            vid.classList.add("on");
-            startLoop();
-          }).catch(() => {});
-        }, 1050);
-      }
-
-      const fontWait = Promise.race([
-        document.fonts.ready,
-        new Promise(res => setTimeout(res, 1200))
-      ]);
-      fontWait.then(start);
-      setTimeout(start, 2500);
+      const vid = document.getElementById("vid");
+      vid?.addEventListener("canplay", () => vid.classList.add("on"), { once: true });
+      vid?.play().catch(() => {});
     })();
   </script>
 </body>
