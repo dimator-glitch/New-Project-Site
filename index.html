@@ -469,7 +469,7 @@
 
   <main class="hero">
     <div class="bg">
-      <video id="vid" muted playsinline preload="auto" crossorigin="anonymous"
+      <video id="vid" autoplay loop muted playsinline preload="auto"
         src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261201_153246_e82ad014-d624-4cfb-8c32-fa968f07f47f.mp4"></video>
     </div>
     <div class="shade"></div>
@@ -556,7 +556,7 @@
       </div>
 
       <div class="hero-bottom">
-        <button type="button" class="duo-card" data-modal="interview" title="Book interview">
+        <button type="button" class="duo-card" id="duoInterviewBtn" data-modal="interview" title="Book interview">
           <img src="me-editorial.jpeg" alt="Dmitry.T. QA — QA Engineer">
         </button>
 
@@ -772,8 +772,8 @@
         <button type="button" class="modal-link-btn primary" id="btn-mailto" data-i18n="sendMail">Send Email ✉</button>
         <button type="button" class="modal-link-btn" id="btn-ics">Download .ics 📅</button>
         <button type="button" class="modal-link-btn" id="btn-copy-email">Copy dima.tor@mail.ru</button>
-        <a class="modal-link-btn" href="https://www.linkedin.com" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a class="modal-link-btn" href="https://dimator-glitch.github.io/QA-Portfoilo/" target="_blank" rel="noopener">GitHub Pages ↗</a>
+        <a class="modal-link-btn" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a class="modal-link-btn" href="https://dimator-glitch.github.io/QA-Portfoilo/" target="_blank" rel="noopener noreferrer">GitHub Pages ↗</a>
         <a class="modal-link-btn" href="DmitryTorosyantzCV.pdf" download="DmitryTorosyantzCV.pdf" data-i18n="downloadCv">Download CV (PDF) ↓</a>
       </div>
       <div class="form-status" id="iv-status" role="status"></div>
@@ -849,6 +849,7 @@
         EN_DEFAULT[el.getAttribute("data-i18n")] = el.innerHTML;
       });
 
+      const duoInterviewBtn = document.getElementById("duoInterviewBtn");
       let currentLang = "en";
       const langBtn = document.getElementById("langToggle");
       const applyLang = (lang) => {
@@ -857,6 +858,7 @@
         document.documentElement.lang = isHe ? "he" : "en";
         document.documentElement.dir = isHe ? "rtl" : "ltr";
         if (langBtn) langBtn.textContent = isHe ? "EN" : "עב";
+        if (duoInterviewBtn) duoInterviewBtn.title = isHe ? "תיאום ראיון" : "Book interview";
         document.querySelectorAll("[data-i18n]").forEach((el) => {
           const key = el.getAttribute("data-i18n");
           el.innerHTML = isHe && I18N.he[key] ? I18N.he[key] : (EN_DEFAULT[key] || el.innerHTML);
@@ -979,8 +981,25 @@
       });
 
       const vid = document.getElementById("vid");
-      vid?.addEventListener("canplay", () => vid.classList.add("on"), { once: true });
-      vid?.play().catch(() => {});
+      const ensureVideoPlaying = () => {
+        if (!vid) return;
+        vid.loop = true;
+        vid.muted = true;
+        vid.play().catch(() => {});
+      };
+      vid?.addEventListener("canplay", () => {
+        vid.classList.add("on");
+        ensureVideoPlaying();
+      });
+      vid?.addEventListener("ended", () => {
+        vid.currentTime = 0;
+        ensureVideoPlaying();
+      });
+      vid?.addEventListener("stalled", ensureVideoPlaying);
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) ensureVideoPlaying();
+      });
+      ensureVideoPlaying();
     })();
   </script>
 </body>
