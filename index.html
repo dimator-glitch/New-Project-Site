@@ -97,7 +97,7 @@
       inset: 0;
       z-index: 1;
       pointer-events: none;
-      background: linear-gradient(180deg, rgba(21, 10, 5, 0.22) 0%, rgba(21, 10, 5, 0.42) 55%, rgba(21, 10, 5, 0.82) 100%);
+      background: linear-gradient(180deg, rgba(21, 10, 5, 0.25) 0%, rgba(21, 10, 5, 0.48) 52%, rgba(21, 10, 5, 0.86) 100%);
     }
 
     /* Top Bar */
@@ -105,19 +105,19 @@
       position: relative;
       z-index: 40;
       width: 100%;
-      max-width: 1480px;
+      max-width: 1560px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 20px;
-      padding: 22px 48px;
+      padding: 24px 56px;
     }
     .logo {
       display: inline-flex;
       align-items: center;
       gap: 12px;
-      font: 600 24px/1 "Inter Tight", sans-serif;
+      font: 600 25px/1 "Inter Tight", sans-serif;
       color: var(--ink);
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
     }
@@ -131,7 +131,7 @@
       padding: 7px 12px 7px 18px;
       border-radius: 16px;
       border: 1px solid var(--line);
-      background: rgba(21, 10, 5, 0.82);
+      background: rgba(21, 10, 5, 0.84);
       backdrop-filter: blur(12px);
       font-size: 14px;
     }
@@ -219,47 +219,47 @@
       color: var(--muted);
     }
 
-    /* Main Content Grid — Desktop-first scale */
+    /* Main Content Grid */
     .hero-inner {
       position: relative;
       z-index: 5;
       width: 100%;
-      max-width: 1480px;
-      margin: auto auto 0;
-      padding: 24px 48px 52px;
+      max-width: 1560px;
+      margin: auto;
+      padding: 16px 56px 56px;
       display: grid;
-      gap: 36px;
+      gap: 42px;
     }
 
     .head {
-      font: 500 clamp(44px, 6.4vw, 102px)/1.03 "Inter Tight", "Heebo", sans-serif;
-      letter-spacing: -0.025em;
-      text-shadow: 0 8px 34px rgba(0, 0, 0, 0.6);
+      font: 500 clamp(44px, 6.9vw, 114px)/1.02 "Inter Tight", "Heebo", sans-serif;
+      letter-spacing: -0.026em;
+      text-shadow: 0 8px 36px rgba(0, 0, 0, 0.65);
     }
     .head .accent { color: var(--apricot); display: block; }
-    .head .indent { padding-inline-start: clamp(0px, 5vw, 96px); display: block; }
+    .head .indent { padding-inline-start: clamp(0px, 5.5vw, 108px); display: block; }
 
     .hero-mid {
       display: grid;
-      grid-template-columns: minmax(0, 1.55fr) minmax(360px, 440px);
-      gap: 32px;
+      grid-template-columns: minmax(0, 1.4fr) minmax(420px, 520px);
+      gap: 36px;
       align-items: center;
       border-bottom: 1px solid var(--line);
-      padding-bottom: 32px;
+      padding-bottom: 36px;
     }
 
-    .skills-box { display: grid; gap: 12px; min-width: 0; }
-    .skills-title { font-size: 18px; line-height: 1.5; }
+    .skills-box { display: grid; gap: 14px; min-width: 0; }
+    .skills-title { font-size: 19px; line-height: 1.5; }
     .skills-title u { text-underline-offset: 0.22em; }
     .skills-chips { display: flex; flex-wrap: wrap; gap: 10px; }
     .skill-chip {
-      padding: 8px 14px;
+      padding: 8px 15px;
       border-radius: 999px;
-      border: 1px solid rgba(241, 185, 138, 0.38);
-      background: rgba(21, 10, 5, 0.78);
+      border: 1px solid rgba(241, 185, 138, 0.4);
+      background: rgba(21, 10, 5, 0.8);
       backdrop-filter: blur(8px);
       color: var(--apricot);
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 500;
       letter-spacing: 0.02em;
     }
@@ -267,101 +267,129 @@
     .card {
       display: flex;
       align-items: center;
-      gap: 16px;
-      padding: 12px 14px;
-      min-height: 112px;
-      border-radius: 16px;
+      gap: 18px;
+      padding: 14px 16px;
+      min-height: 132px;
+      border-radius: 18px;
       border: 1px solid var(--line);
-      background: rgba(21, 10, 5, 0.78);
+      background: rgba(21, 10, 5, 0.82);
       backdrop-filter: blur(10px);
       cursor: pointer;
       color: var(--ink);
       text-align: start;
       min-width: 0;
     }
-    .card:hover { border-color: rgba(241, 185, 138, 0.6); }
-    .card .thumb {
-      width: 136px;
-      height: 88px;
-      border-radius: 11px;
-      background: url("kc0HbwYNMH.jpeg") 50% 35% / cover no-repeat;
+    .card:hover { border-color: rgba(241, 185, 138, 0.65); }
+    .card .thumb-btn {
+      width: 172px;
+      height: 108px;
+      border-radius: 12px;
+      border: 1px solid rgba(241, 185, 138, 0.35);
+      background: url("kc0HbwYNMH.jpeg") 50% 32% / cover no-repeat;
       flex-shrink: 0;
+      cursor: zoom-in;
+      position: relative;
+      overflow: hidden;
     }
-    .card p { font-size: 15px; line-height: 1.42; flex: 1; min-width: 0; }
+    .card .thumb-btn::after {
+      content: "⤢";
+      position: absolute;
+      inset-inline-end: 8px;
+      bottom: 6px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(13, 7, 4, 0.78);
+      color: var(--apricot);
+      font-size: 12px;
+      line-height: 1.2;
+    }
+    .card p { font-size: 15.5px; line-height: 1.45; flex: 1; min-width: 0; }
     .sq {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
+      width: 46px;
+      height: 46px;
+      border-radius: 11px;
       border: 1px solid var(--line);
       background: rgba(251, 238, 227, 0.08);
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      font-size: 16px;
+      font-size: 17px;
     }
 
     .hero-bottom {
       display: grid;
-      grid-template-columns: 176px minmax(0, 1fr) minmax(0, 1fr) auto;
-      gap: 28px;
+      grid-template-columns: 196px minmax(0, 1fr) minmax(0, 1fr) auto;
+      gap: 32px;
       align-items: end;
     }
     .duo-card {
-      width: 176px;
-      height: 176px;
-      border-radius: 16px;
+      width: 196px;
+      height: 196px;
+      border-radius: 18px;
       overflow: hidden;
       border: 1px solid var(--line);
-      cursor: pointer;
-      background: none;
+      cursor: zoom-in;
+      background: rgba(21, 10, 5, 0.65);
+      position: relative;
     }
-    .duo-card img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+    .duo-card img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; display: block; }
+    .duo-card::after {
+      content: "⤢";
+      position: absolute;
+      inset-inline-end: 10px;
+      bottom: 10px;
+      padding: 3px 7px;
+      border-radius: 7px;
+      background: rgba(13, 7, 4, 0.78);
+      color: var(--apricot);
+      font-size: 13px;
+    }
 
     .stat {
       border-inline-start: 1px solid var(--line);
-      padding-inline-start: 24px;
+      padding-inline-start: 26px;
       display: grid;
       gap: 8px;
       min-width: 0;
     }
-    .stat b { font: 400 48px/1 "Inter Tight", sans-serif; color: var(--apricot); }
-    .stat small { font-size: 12.5px; letter-spacing: 0.06em; color: var(--muted); text-transform: uppercase; }
-    .stat p { font-size: 15px; line-height: 1.5; }
+    .stat b { font: 400 54px/1 "Inter Tight", sans-serif; color: var(--apricot); }
+    .stat small { font-size: 13px; letter-spacing: 0.06em; color: var(--muted); text-transform: uppercase; }
+    .stat p { font-size: 15.5px; line-height: 1.5; }
     .stat-actions { display: flex; gap: 10px; margin-top: 6px; flex-wrap: wrap; }
     .mini-btn {
-      padding: 8px 13px;
-      border-radius: 9px;
+      padding: 9px 14px;
+      border-radius: 10px;
       border: 1px solid var(--line);
-      background: rgba(21, 10, 5, 0.78);
+      background: rgba(21, 10, 5, 0.82);
       color: var(--ink);
-      font-size: 13px;
+      font-size: 13.5px;
       cursor: pointer;
     }
     .mini-btn:hover { border-color: var(--apricot); color: var(--apricot); }
 
     .cta {
-      height: 62px;
-      padding: 0 10px 0 28px;
+      height: 64px;
+      padding: 0 12px 0 30px;
       border-radius: 16px;
       background: var(--cream);
       color: var(--cream-ink);
       border: none;
-      font: 600 16px/1 inherit;
+      font: 600 16.5px/1 inherit;
       display: inline-flex;
       align-items: center;
-      gap: 22px;
+      gap: 24px;
       cursor: pointer;
       white-space: nowrap;
     }
-    html[dir="rtl"] .cta { padding: 0 28px 0 10px; }
+    html[dir="rtl"] .cta { padding: 0 30px 0 12px; }
     .cta .sq { background: #fff; border: none; color: var(--cream-ink); }
 
-    /* Modals */
+    /* Modals & Lightbox */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 90;
-      background: rgba(10, 5, 3, 0.84);
+      background: rgba(10, 5, 3, 0.86);
       backdrop-filter: blur(12px);
       display: flex;
       align-items: center;
@@ -375,14 +403,14 @@
     .modal-backdrop.open { opacity: 1; visibility: visible; pointer-events: auto; }
     .modal-panel {
       width: 100%;
-      max-width: 960px;
-      max-height: 86vh;
+      max-width: 980px;
+      max-height: 88vh;
       overflow-y: auto;
       background: var(--panel);
       border: 1px solid var(--line);
       border-radius: 18px;
       padding: 28px 32px;
-      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.75);
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.78);
     }
     .modal-header {
       display: flex;
@@ -395,9 +423,47 @@
     }
     .modal-header h2 { font: 600 22px/1.2 "Inter Tight", "Heebo", sans-serif; color: var(--apricot); }
     .modal-close {
-      width: 36px; height: 36px; border-radius: 9px; border: 1px solid var(--line);
-      background: rgba(251, 238, 227, 0.08); color: var(--ink); font-size: 20px; cursor: pointer;
+      width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--line);
+      background: rgba(251, 238, 227, 0.08); color: var(--ink); font-size: 22px; cursor: pointer;
     }
+
+    /* Lightbox */
+    .lightbox-panel { max-width: 1060px; }
+    .lightbox-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.9fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+    .lightbox-stage.single { grid-template-columns: 1fr; }
+    .lightbox-img-wrap {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #0d0704;
+      display: grid;
+      place-items: center;
+      max-height: 62vh;
+    }
+    .lightbox-img-wrap img {
+      width: 100%;
+      height: 100%;
+      max-height: 62vh;
+      object-fit: contain;
+      display: block;
+    }
+    .std-concept-card {
+      border-radius: 14px;
+      border: 1px solid rgba(241, 185, 138, 0.35);
+      background: radial-gradient(circle at top right, rgba(241, 185, 138, 0.16), rgba(13, 7, 4, 0.92));
+      padding: 18px;
+      display: grid;
+      gap: 12px;
+      align-content: start;
+    }
+    .std-concept-card svg { width: 100%; height: auto; display: block; }
+    .std-concept-card h3 { font: 600 16px/1.3 "Inter Tight", "Heebo", sans-serif; color: var(--apricot); }
+    .std-concept-card p { font-size: 13.5px; line-height: 1.5; color: var(--muted); }
 
     .job-timeline { display: grid; gap: 12px; }
     .job-card {
@@ -439,7 +505,7 @@
     }
     .modal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
     .modal-card { border: 1px solid var(--line); border-radius: 12px; padding: 15px; background: rgba(251, 238, 227, 0.04); }
-    .modal-card.slot-empty { border-style: dashed; opacity: 0.85; }
+    .modal-card.slot-empty { border-style: dashed; opacity: 0.9; }
     .modal-card span.tag { display: block; font-size: 11px; color: var(--apricot); text-transform: uppercase; margin-bottom: 6px; }
     .modal-card h3 { font: 600 15px/1.3 "Inter Tight", "Heebo", sans-serif; color: var(--cream); margin-bottom: 6px; }
     .modal-card p { font-size: 13px; color: var(--muted); }
@@ -460,22 +526,24 @@
     .interview-form .full { grid-column: 1 / -1; }
     .form-status { margin-top: 10px; font-size: 12.5px; color: #6ee7b7; min-height: 18px; }
 
-    @media (max-width: 1180px) {
+    @media (max-width: 1260px) {
+      .topbar, .hero-inner { padding-inline: 32px; }
       .hero-mid { grid-template-columns: 1fr; }
-      .hero-bottom { grid-template-columns: 164px 1fr 1fr; }
+      .hero-bottom { grid-template-columns: 176px 1fr 1fr; }
       .cta { grid-column: 1 / -1; justify-content: center; }
     }
 
     @media (max-width: 980px) {
       .topbar { padding: 14px 18px; }
       .nav a:not(.cv-pill), .nav button.nav-link { display: none; }
-      .hero-inner { padding: 20px 18px 36px; gap: 24px; }
-      .card { width: 100%; min-height: 98px; padding: 10px 12px; gap: 12px; }
-      .card .thumb { width: 104px; height: 84px; background-position: 50% 30%; }
+      .hero-inner { padding: 20px 18px 36px; gap: 26px; }
+      .card { width: 100%; min-height: 104px; padding: 10px 12px; gap: 12px; }
+      .card .thumb-btn { width: 112px; height: 84px; }
       .card p { font-size: 13.5px; line-height: 1.4; }
       .hero-bottom { grid-template-columns: 1fr; gap: 18px; }
-      .duo-card { width: 148px; height: 148px; }
+      .duo-card { width: 164px; height: 164px; }
       .stat { border-inline-start: none; border-top: 1px solid var(--line); padding-inline-start: 0; padding-top: 14px; }
+      .lightbox-stage { grid-template-columns: 1fr; }
       .interview-form { grid-template-columns: 1fr; }
     }
   </style>
@@ -570,15 +638,15 @@
           </div>
         </div>
 
-        <button type="button" class="card" data-modal="std">
-          <span class="thumb" aria-hidden="true"></span>
+        <div class="card" role="button" tabindex="0" data-modal="std" aria-label="Open STD Docs">
+          <button type="button" class="thumb-btn" id="stdZoomBtn" aria-label="View microscope STD preview full size"></button>
           <p data-i18n="cardStd">STD Docs<br>Empty for upcoming work.</p>
           <span class="sq">↗</span>
-        </button>
+        </div>
       </div>
 
       <div class="hero-bottom">
-        <button type="button" class="duo-card" id="duoInterviewBtn" data-modal="interview" title="Book interview">
+        <button type="button" class="duo-card" id="profileZoomBtn" title="View photo full size" aria-label="View profile photo full size">
           <img src="me-editorial.jpeg" alt="Dmitry.T. QA — QA Engineer">
         </button>
 
@@ -607,6 +675,36 @@
       </div>
     </section>
   </main>
+
+  <!-- MODAL: Lightbox (Full-size image viewer) -->
+  <div class="modal-backdrop" id="modal-lightbox" aria-hidden="true">
+    <div class="modal-panel lightbox-panel" role="dialog" aria-labelledby="lightbox-title">
+      <div class="modal-header">
+        <h2 id="lightbox-title">Preview</h2>
+        <button type="button" class="modal-close" data-close aria-label="Close">&times;</button>
+      </div>
+      <div class="lightbox-stage" id="lightbox-stage">
+        <div class="lightbox-img-wrap">
+          <img id="lightbox-img" src="" alt="">
+        </div>
+        <aside class="std-concept-card" id="lightbox-std-panel" hidden>
+          <svg viewBox="0 0 360 170" fill="none" aria-hidden="true">
+            <rect x="1" y="1" width="358" height="168" rx="14" fill="#150a05" stroke="rgba(241,185,138,0.45)"/>
+            <rect x="18" y="20" width="110" height="14" rx="5" fill="rgba(241,185,138,0.22)"/>
+            <rect x="18" y="46" width="324" height="1" fill="rgba(251,238,227,0.16)"/>
+            <rect x="18" y="62" width="150" height="18" rx="6" fill="rgba(241,185,138,0.12)" stroke="rgba(241,185,138,0.35)"/>
+            <rect x="178" y="62" width="164" height="18" rx="6" fill="rgba(52,211,153,0.12)" stroke="rgba(52,211,153,0.35)"/>
+            <rect x="18" y="92" width="324" height="58" rx="10" fill="rgba(251,238,227,0.04)" stroke="rgba(251,238,227,0.14)"/>
+            <path d="M36 132 L98 112 L162 124 L228 96 L316 106" stroke="#f1b98a" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="228" cy="96" r="5" fill="#fbeee3"/>
+          </svg>
+          <h3 data-i18n="stdConceptTitle">STD Traceability &amp; Inspection Blueprint</h3>
+          <p data-i18n="stdConceptDesc">Visual slot pairing hardware inspection precision with upcoming Software Test Description (STD) specs, boundary matrices, and defect traceability.</p>
+        </aside>
+      </div>
+      <div class="modal-links" id="lightbox-links"></div>
+    </div>
+  </div>
 
   <!-- MODAL: Experience -->
   <div class="modal-backdrop" id="modal-experience" aria-hidden="true">
@@ -752,7 +850,7 @@
     </div>
   </div>
 
-  <!-- MODAL: STD Docs (Empty placeholder for future work) -->
+  <!-- MODAL: STD Docs -->
   <div class="modal-backdrop" id="modal-std" aria-hidden="true">
     <div class="modal-panel" role="dialog" aria-labelledby="title-std">
       <div class="modal-header">
@@ -765,6 +863,9 @@
           <h3 data-i18n="stdEmptyTitle">No STD documents added yet</h3>
           <p data-i18n="stdEmptyDesc">Reserved for future STD work documents and test descriptions.</p>
         </div>
+      </div>
+      <div class="modal-links">
+        <button type="button" class="modal-link-btn primary" id="openStdPreviewBtn" data-i18n="openStdPreview">Inspect STD Preview Full Size ⤢</button>
       </div>
     </div>
   </div>
@@ -822,6 +923,9 @@
           statExpLabel: "מקומות עבודה והכשרה", statExpDesc: "Maolac, פולטק רפאל, רפאל, מלונות דן ועוד.", openExp: "פתח עמוד ניסיון",
           statStdLabel: "מסמכי STD שפורסמו", statStdDesc: "מקום שמור להוספת מסמכי STD בהמשך.", openProjects: "למקום הפרויקטים",
           ctaBtn: "תיאום ראיון וקורות חיים",
+          stdConceptTitle: "תצוגת עיצוב למסמך STD ועקיבות",
+          stdConceptDesc: "שילוב בין דיוק של בדיקה מיקרוסקופית לבין מפרט STD עתידי, מטריצת כיסוי ועקיבות באגים.",
+          openStdPreview: "פתח תצוגה מלאה ⤢",
           expTitle: "ניסיון תעסוקתי — כל מקום בנפרד + קשר ל-QA",
           exp1Role: "ייצור חלבון · GEA, UF, MF, CIP, ייבוש ופסטור",
           exp1Desc: "עבודה על קווי ייצור חלבון (GEA, UF, MF, CIP, ייבוש ופסטור), דגימות, מילוי טפסים ותיעוד שוטף.",
@@ -871,7 +975,7 @@
         EN_DEFAULT[el.getAttribute("data-i18n")] = el.innerHTML;
       });
 
-      const duoInterviewBtn = document.getElementById("duoInterviewBtn");
+      const profileZoomBtn = document.getElementById("profileZoomBtn");
       let currentLang = "en";
       const langBtn = document.getElementById("langToggle");
       const applyLang = (lang) => {
@@ -880,7 +984,7 @@
         document.documentElement.lang = isHe ? "he" : "en";
         document.documentElement.dir = isHe ? "rtl" : "ltr";
         if (langBtn) langBtn.textContent = isHe ? "EN" : "עב";
-        if (duoInterviewBtn) duoInterviewBtn.title = isHe ? "תיאום ראיון" : "Book interview";
+        if (profileZoomBtn) profileZoomBtn.title = isHe ? "הצג תמונה בגודל מלא" : "View photo full size";
         document.querySelectorAll("[data-i18n]").forEach((el) => {
           const key = el.getAttribute("data-i18n");
           el.innerHTML = isHe && I18N.he[key] ? I18N.he[key] : (EN_DEFAULT[key] || el.innerHTML);
@@ -922,10 +1026,84 @@
         document.body.classList.remove("modal-open");
       };
 
+      const lbTitle = document.getElementById("lightbox-title");
+      const lbImg = document.getElementById("lightbox-img");
+      const lbStage = document.getElementById("lightbox-stage");
+      const lbStdPanel = document.getElementById("lightbox-std-panel");
+      const lbLinks = document.getElementById("lightbox-links");
+
+      const openLightbox = ({ src, alt, titleHe, titleEn, showStdConcept, actionLabelHe, actionLabelEn, actionModal }) => {
+        if (lbTitle) lbTitle.textContent = currentLang === "he" ? titleHe : titleEn;
+        if (lbImg) { lbImg.src = src; lbImg.alt = alt; }
+        lbStdPanel?.toggleAttribute("hidden", !showStdConcept);
+        lbStage?.classList.toggle("single", !showStdConcept);
+        if (lbLinks) {
+          lbLinks.innerHTML = "";
+          if (actionModal) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "modal-link-btn primary";
+            btn.textContent = currentLang === "he" ? actionLabelHe : actionLabelEn;
+            btn.addEventListener("click", () => openModal(actionModal));
+            lbLinks.appendChild(btn);
+          }
+        }
+        openModal("lightbox");
+      };
+
+      document.getElementById("stdZoomBtn")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openLightbox({
+          src: "kc0HbwYNMH.jpeg",
+          alt: "Microscope inspection preview for STD docs",
+          titleHe: "תצוגה מלאה — מיקרוסקופ ומסמך STD",
+          titleEn: "Full Size — Microscope & STD Preview",
+          showStdConcept: true,
+          actionLabelHe: "פתח מודאל מסמכי STD ↗",
+          actionLabelEn: "Open STD Docs Modal ↗",
+          actionModal: "std"
+        });
+      });
+
+      document.getElementById("openStdPreviewBtn")?.addEventListener("click", () => {
+        openLightbox({
+          src: "kc0HbwYNMH.jpeg",
+          alt: "Microscope inspection preview for STD docs",
+          titleHe: "תצוגה מלאה — מיקרוסקופ ומסמך STD",
+          titleEn: "Full Size — Microscope & STD Preview",
+          showStdConcept: true,
+          actionLabelHe: "חזרה למודאל STD",
+          actionLabelEn: "Back to STD Modal",
+          actionModal: "std"
+        });
+      });
+
+      profileZoomBtn?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openLightbox({
+          src: "me-editorial.jpeg",
+          alt: "Dmitry.T. QA — QA Engineer",
+          titleHe: "Dmitry.T. QA — תמונה מלאה",
+          titleEn: "Dmitry.T. QA — Full Photo",
+          showStdConcept: false,
+          actionLabelHe: "תיאום ראיון ↗",
+          actionLabelEn: "Book Interview ↗",
+          actionModal: "interview"
+        });
+      });
+
       document.querySelectorAll("[data-modal]").forEach((el) => {
         el.addEventListener("click", (e) => {
           e.preventDefault();
           openModal(el.getAttribute("data-modal"));
+        });
+      });
+      document.querySelectorAll('.card[role="button"]').forEach((card) => {
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openModal(card.getAttribute("data-modal"));
+          }
         });
       });
       document.querySelectorAll("[data-close]").forEach((el) => el.addEventListener("click", closeModals));
