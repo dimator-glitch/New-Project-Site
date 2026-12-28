@@ -234,14 +234,14 @@
 
     .hero-mid {
       display: grid;
-      grid-template-columns: 1.35fr 340px;
+      grid-template-columns: minmax(0, 1.35fr) minmax(300px, 360px);
       gap: 24px;
       align-items: center;
       border-bottom: 1px solid var(--line);
       padding-bottom: 28px;
     }
 
-    .skills-box { display: grid; gap: 10px; max-width: 720px; }
+    .skills-box { display: grid; gap: 10px; max-width: 720px; min-width: 0; }
     .skills-title { font-size: 16px; line-height: 1.5; }
     .skills-title u { text-underline-offset: 0.22em; }
     .skills-chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -260,24 +260,26 @@
     .card {
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 8px;
-      border-radius: 12px;
+      gap: 14px;
+      padding: 10px;
+      border-radius: 14px;
       border: 1px solid var(--line);
-      background: rgba(21, 10, 5, 0.65);
+      background: rgba(21, 10, 5, 0.72);
       backdrop-filter: blur(8px);
       cursor: pointer;
       color: var(--ink);
       text-align: start;
+      min-width: 0;
     }
+    .card:hover { border-color: rgba(241, 185, 138, 0.55); }
     .card .thumb {
-      width: 96px;
-      height: 60px;
-      border-radius: 8px;
-      background: url("kc0HbwYNMH.jpeg") center/cover no-repeat;
+      width: 112px;
+      height: 76px;
+      border-radius: 10px;
+      background: url("kc0HbwYNMH.jpeg") 50% 35% / cover no-repeat;
       flex-shrink: 0;
     }
-    .card p { font-size: 14px; line-height: 1.35; flex: 1; }
+    .card p { font-size: 14px; line-height: 1.38; flex: 1; min-width: 0; }
     .sq {
       width: 40px;
       height: 40px;
@@ -311,6 +313,7 @@
       padding-inline-start: 18px;
       display: grid;
       gap: 6px;
+      min-width: 0;
     }
     .stat b { font: 400 38px/1 "Inter Tight", sans-serif; color: var(--apricot); }
     .stat small { font-size: 12px; letter-spacing: 0.05em; color: var(--muted); text-transform: uppercase; }
@@ -452,6 +455,9 @@
       .nav a:not(.cv-pill), .nav button.nav-link { display: none; }
       .hero-inner { padding: 20px 18px 36px; }
       .hero-mid { grid-template-columns: 1fr; }
+      .card { width: 100%; padding: 10px 12px; gap: 12px; }
+      .card .thumb { width: 104px; height: 84px; background-position: 50% 30%; }
+      .card p { font-size: 13.5px; line-height: 1.4; }
       .hero-bottom { grid-template-columns: 1fr; }
       .stat { border-inline-start: none; border-top: 1px solid var(--line); padding-inline-start: 0; padding-top: 14px; }
       .interview-form { grid-template-columns: 1fr; }
